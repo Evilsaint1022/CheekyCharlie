@@ -27,21 +27,6 @@ __If you need help with the bot or the code or want to report a bug, feel free t
 
 <img src="src/Utilities/Github/icons/discord.png" align="center" width="25" height="35">・[Support Server Invite Link](https://discord.com/invite/3gtJ33cZDH)
 
-<ins> <h2>🌿 Getting Started 🌿</ins> </h2>
-
-**CheekyCharlie** uses `Application` & `Prefix` commands, so type `/help` in chat to check them out.  
-
-**Type `/set-whitelisted-roles` to set the whitelisted role.**  
-_Setting the whitelisted role gives that role access to the whitelisted commands._
-
-- `/help` - Help command that displays commands.
-- `/ping` - Check CheekyCharlie's latency.
-
-*That’s it — you’re ready to use CheekyCharlie!*
-
-__If you want to learn how to host the bot yourself?__   
-__Please check out our [Wiki](https://github.com/Evilsaint1022/CheekyCharlie/wiki).__
-
 <ins> <h2> 🌿 Features 🌿 </ins> </h2>
 
 - Verification System  
@@ -65,92 +50,24 @@ __Please check out our [Wiki](https://github.com/Evilsaint1022/CheekyCharlie/wik
 - Temporary Voice Channels   
 - AI NSFW Content Filtering   
 
-**and much much more...**
+<ins> <h2>🌿 Getting Started 🌿</ins> </h2>
 
-<ins> <h2> 🌿 Automatic Reactions 🌿 </ins> </h2>
+**CheekyCharlie** uses `Application` & `Prefix` commands, so type `/help` in chat to check them out.  
 
-CheekyCharlie's Automatic Emoji Reactions.
+**Type `/set-whitelisted-roles` to set the whitelisted role.**  
+_Setting the whitelisted role gives that role access to the whitelisted commands._
 
-<details><summary> <ins><strong>Animals</strong></ins>  
-  </summary>
-  
-‎ 
-  
-- `cat`: 🐱   
-- `dog`: 🐶   
-- `mouse`: 🐭   
-- `hamster`: 🐹   
-- `rabbit`: 🐰   
-- `fox`: 🦊   
-- `bear`: 🐻   
-- `panda`: 🐼   
-- `koala`: 🐨   
-- `tiger`: 🐯   
-- `lion`: 🦁   
-- `cow`: 🐮   
-- `pig`: 🐷   
-- `frog`: 🐸   
-- `monkey`: 🐵   
-- `chicken`: 🐔   
-- `penguin`: 🐧   
-- `bird`: 🐦   
-- `wolf`: 🐺   
-- `horse`: 🐴   
-- `unicorn`: 🦄   
-- `elephant`: 🐘   
-- `snake`: 🐍   
-- `turtle`: 🐢   
-- `fish`: 🐟   
-- `dolphin`: 🐬   
-- `whale`: 🐳   
-- `shark`: 🦈   
-- `octopus`: 🐙   
-- `crab`: 🦀   
-- `shrimp`: 🦐   
-- `spider`: 🕷️   
+- `/help` - Help command that displays commands.
+- `/ping` - Check CheekyCharlie's latency.
 
-</details>
+*That’s it — you’re ready to use CheekyCharlie!*
 
-<details><summary> <ins><strong>Fruit & Vegetable</strong></ins>  
-  </summary>
-  
-‎ 
-  
-- `apple`: 🍎   
-- `banana`: 🍌   
-- `orange`: 🍊   
-- `grape`: 🍇   
-- `strawberry`: 🍓   
-- `watermelon`: 🍉   
-- `pineapple`: 🍍   
-- `peach`: 🍑   
-- `lemon`: 🍋   
-- `avocado`: 🥑   
-- `tomato`: 🍅   
-- `carrot`: 🥕   
-- `corn`: 🌽   
-- `potato`: 🥔   
-- `broccoli`: 🥦   
-- `lettuce`: 🥬    
-- `cucumber`: 🥒   
-- `onion`: 🧅   
-- `garlic`: 🧄   
-`pepper`: 🫑   
-
- </details>
-
-<details><summary> <ins><strong>Other Reactions</strong></ins>  
-  </summary>
-  
-‎ 
-  
-- `Welcome`: ❤️   
-  
-</details>
+__If you want to learn how to host the bot yourself?__   
+__Please check out our [Wiki](https://github.com/Evilsaint1022/CheekyCharlie/wiki).__
 
 <ins> <h2> 🌿 Application & Prefix Commands 🌿 </ins> </h2>
 
-CheekyCharlie Application & Prefix Commands.
+_CheekyCharlie Application & Prefix Commands._
 
 <details><summary> <ins><strong>Owner Prefix Commands</strong></ins>  
   
