@@ -6,7 +6,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 ![Raspberry Pi](https://img.shields.io/badge/Raspberry%20Pi-C51A4A?logo=raspberrypi&logoColor=white)
 
-Welcome to **CheekyCharlie** - a modular Discord bot built as a fun hobby project!  
+Welcome to **CheekyCharlie** — a modular Discord bot built as a fun hobby project!  
 This bot is completely open-source to promote transparency and inspire others to create their own bots.
 
 I got tired of relying on bots that constantly went offline or became unusable, so I decided to build a single, reliable Discord bot that combines many of the best features from popular free bots into one solution.
@@ -14,10 +14,11 @@ I got tired of relying on bots that constantly went offline or became unusable, 
 ***We are hoping to find more devolopers as passionate about the project as we are.***
 
 (This project uses dotdatabase made by NZ-Linix)  
+https://www.npmjs.com/package/dotdatabase  
 https://github.com/NZ-Linix/dotdatabase  
 
 〉**This code is free to use.**  
-〉**Currently Running on a Rasberry Pi**  
+〉**Hosted on a Rasberry Pi**  
 〉**Created by Evilsaint1022 (Owner, Developer) & NZ-Linix (Owner, Developer)**  
 
 <h2> <img src="src/Utilities/Github/Banners/support_banner.png" width="300" height="300"> </h2>
@@ -25,7 +26,7 @@ https://github.com/NZ-Linix/dotdatabase
 __If you need help with the bot or the code or want to report a bug, feel free to DM us on Discord:__  
 **`@evilsaint1022` & `@nz_linix`**  
 
-<img src="src/Utilities/Github/icons/discord.png" align="center" width="25" height="35">・[Support Server Invite Link](https://discord.com/invite/3gtJ33cZDH)
+<img src="src/Utilities/Github/icons/discord.png" align="center" width="30" height="30">・[Support Server Invite Link](https://discord.com/invite/3gtJ33cZDH)
 
 <h2> <img src="src/Utilities/Github/Banners/features_banner.png" width="225" height="225"> </h2>
 
@@ -68,7 +69,7 @@ Please check out our [Wiki](https://github.com/Evilsaint1022/CheekyCharlie/wiki)
 
 <h2> <img src="src/Utilities/Github/Banners/commands_banner.png" width="485" height="485"> </h2>
 
-_**CheekyCharlie** - **`Application`** & **`Prefix`** Commands Documentation._  
+_**CheekyCharlie** — **`Application`** & **`Prefix`** Commands Documentation._  
 
 <details><summary> <ins><strong>Owner Prefix Commands</strong></ins>  
   
