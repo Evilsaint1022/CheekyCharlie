@@ -1,4 +1,4 @@
-<img src="src/Utilities/Github/Banners/cheekycharlie.png" width="600" height="600">
+<h2> <img src="src/Utilities/Github/Banners/cheekycharlie.png" width="600" height="600"> </h2>
 
 ![Status](https://img.shields.io/badge/%20Status-%20Active-44cc11)
 ![Version](https://img.shields.io/badge/%20Version-%201.0.0-44cc11)
@@ -20,55 +20,55 @@ https://github.com/NZ-Linix/dotdatabase
 〉**Currently Running on a Rasberry Pi**  
 〉**Created by Evilsaint1022 (Owner, Developer) & NZ-Linix (Owner, Developer)**  
 
-<img src="src/Utilities/Github/Banners/support_banner.png" width="300" height="300">
+<h2> <img src="src/Utilities/Github/Banners/support_banner.png" width="300" height="300"> </h2>
 
 __If you need help with the bot or the code or want to report a bug, feel free to DM us on Discord:__  
-`@evilsaint1022` & `@nz_linix`  
+**`@evilsaint1022` & `@nz_linix`**  
 
 <img src="src/Utilities/Github/icons/discord.png" align="center" width="25" height="35">・[Support Server Invite Link](https://discord.com/invite/3gtJ33cZDH)
 
-<img src="src/Utilities/Github/Banners/features_banner.png" width="225" height="225">
+<h2> <img src="src/Utilities/Github/Banners/features_banner.png" width="225" height="225"> </h2>
 
-- Custom AI-Responses  
-- Verification System  
-- Full Economy System  
-- Full level System  
-- Giveaway System  
-- Welcome Banner  
-- Economy Games  
-- Economy Jobs  
-- Leaderboards   
-- Counting System  
-- AI DeadChat   
-- RSS Feed News   
-- Bump Reminder   
-- Custom Starboard   
-- Color Of The Week   
-- Stock Market System  
-- Staff Applications   
-- Question Of The Day   
-- Anonymous Confessions   
-- Temporary Voice Channels   
-- AI NSFW Content Filtering   
+- **Custom AI-Responses**  
+- **Verification System**  
+- **Full Economy System**  
+- **Full level System**  
+- **Giveaway System**  
+- **Welcome Banner**  
+- **Economy Games**  
+- **Economy Jobs**  
+- **Leaderboards**   
+- **Counting System**  
+- **AI DeadChat**   
+- **RSS Feed News**   
+- **Bump Reminder**   
+- **Custom Starboard**   
+- **Color Of The Week**   
+- **Stock Market System**  
+- **Staff Applications**   
+- **Question Of The Day**   
+- **Anonymous Confessions**   
+- **Temporary Voice Channels**   
+- **AI NSFW Content Filtering**   
 
-<img src="src/Utilities/Github/Banners/started_banner.png" width="300" height="300">
+<h2> <img src="src/Utilities/Github/Banners/started_banner.png" width="300" height="300"> </h2>
 
-**CheekyCharlie** uses `Application` & `Prefix` commands, so type `/help` in chat to check them out.  
+_**CheekyCharlie** uses **`Application`** & **`Prefix`** commands._   
 
 **Type `/set-whitelisted-roles` to set the whitelisted role.**  
 _Setting the whitelisted role gives that role access to the whitelisted commands._
 
-- `/help` - Help command that displays all commands.   
-- `/ping` - Checks CheekyCharlie's latency.   
+- **`/help`** - Help command that displays all commands.   
+- **`/ping`** - Checks **CheekyCharlie** reply latency.   
 
-*That’s it — you’re ready to use CheekyCharlie in your discord server!*
+*That’s it* — you’re ready to use **CheekyCharlie** in you're discord server!
 
-__If you want to learn how to host the bot yourself?__   
-__Please check out our [Wiki](https://github.com/Evilsaint1022/CheekyCharlie/wiki).__
+**__If you want to learn how to host the bot yourself?
+Please check out our [Wiki](https://github.com/Evilsaint1022/CheekyCharlie/wiki).__**
 
-<img src="src/Utilities/Github/Banners/commands_banner.png" width="485" height="485">
+<h2> <img src="src/Utilities/Github/Banners/commands_banner.png" width="485" height="485"> </h2>
 
-_Application & Prefix Commands Documentation._
+_**CheekyCharlie** - **`Application`** & **`Prefix`** Commands Documentation._  
 
 <details><summary> <ins><strong>Owner Prefix Commands</strong></ins>  
   
