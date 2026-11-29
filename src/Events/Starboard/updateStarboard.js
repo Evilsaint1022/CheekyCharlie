@@ -352,6 +352,16 @@ module.exports = async function updateStarboard(reaction) {
 
         } catch (_) {}
 
+        const date = new Date().toLocaleDateString('en-NZ', {
+        month: '2-digit',
+        });
+
+        if (date == "10") {
+        trackingList.push(`theme: Halloween`)
+        } else {
+        trackingList.push(`theme: Default`)
+        };
+
         trackingList.splice(entryIndex, 1);
 
         await db.starboardids.set(guildKey, trackingList);
@@ -786,6 +796,10 @@ module.exports = async function updateStarboard(reaction) {
 
     if (oldMsg) {
 
+      const date = new Date().toLocaleDateString('en-NZ', {
+      month: '2-digit',
+      });
+
       try {
 
         // attachments keeps only a reused image; anything else old is cleared so it isn't duplicated.
@@ -797,6 +811,12 @@ module.exports = async function updateStarboard(reaction) {
         });
 
         saveImageInfo(trackingList[entryIndex]);
+
+        if (date == "10") {
+          trackingList.push(`theme: "Halloween"`)
+        } else {
+          trackingList.push(`theme: "Default"`)
+        };
 
         await db.starboardids.set(guildKey, trackingList);
 
@@ -838,6 +858,26 @@ module.exports = async function updateStarboard(reaction) {
 
       saveImageInfo(trackingList[entryIndex]);
 
+    const date = new Date().toLocaleDateString('en-NZ', {
+    month: '2-digit',
+    });
+
+    if (date == "10") {
+
+      const newEntry = {
+
+      user: safeUsername,
+
+      messageId,
+
+      url: newUrl,
+      
+      theme: "Halloween"
+
+      };
+
+    };
+
     } else {
 
       const newEntry = {
@@ -846,7 +886,9 @@ module.exports = async function updateStarboard(reaction) {
 
         messageId,
 
-        url: newUrl
+        url: newUrl,
+
+        theme: "Default"
 
       };
 
