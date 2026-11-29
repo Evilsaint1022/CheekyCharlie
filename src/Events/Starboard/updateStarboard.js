@@ -357,9 +357,9 @@ module.exports = async function updateStarboard(reaction) {
         });
 
         if (date == "10") {
-        trackingList.push(`theme: Halloween`)
+        trackingList.push(`theme: "Halloween"`)
         } else {
-        trackingList.push(`theme: Default`)
+        trackingList.push(`theme: "Default"`)
         };
 
         trackingList.splice(entryIndex, 1);
@@ -864,7 +864,7 @@ module.exports = async function updateStarboard(reaction) {
 
     if (date == "10") {
 
-      const newEntry = {
+      newEntry = {
 
       user: safeUsername,
 
@@ -880,7 +880,7 @@ module.exports = async function updateStarboard(reaction) {
 
     } else {
 
-      const newEntry = {
+      newEntry = {
 
         user: safeUsername,
 
