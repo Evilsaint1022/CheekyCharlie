@@ -14,7 +14,7 @@ I got tired of relying on bots that constantly went offline or became unusable, 
 ***We are hoping to find more devolopers as passionate about the project as we are.***
 
 (This project uses dotdatabase made by NZ-Linix)  
-[Source Code](https://github.com/NZ-Linix/dotdatabase)  
+https://github.com/NZ-Linix/dotdatabase  
 
 **This code is free to use.**  
 **Hosted on a Rasberry Pi**  
