@@ -14,18 +14,18 @@ I got tired of relying on bots that constantly went offline or became unusable, 
 ***We are hoping to find more devolopers as passionate about the project as we are.***
 
 (This project uses dotdatabase made by NZ-Linix)  
-https://github.com/NZ-Linix/dotdatabase  
+<img src="src/Utilities/Github/icons/github.png" align="high" width="15" height="15">  https://github.com/NZ-Linix/dotdatabase  
 
-**This code is free to use.**  
-**Hosted on a Rasberry Pi**  
-**Created by Evilsaint1022 (Owner, Developer) & NZ-Linix (Owner, Developer)**  
+- **This code is free to use.**  
+- **Hosted on a Rasberry Pi**  
+- **Created by Evilsaint1022 (Owner, Developer) & NZ-Linix (Owner, Developer)**  
 
 <h2> <img src="src/Utilities/Github/Banners/support_banner.png" width="300" height="300"> </h2>
 
 If you need help with the bot or the code or want to report a bug, feel free to DM us on discord:  
 **`@evilsaint1022` & `@nz_linix`**  
 
-<img src="src/Utilities/Github/icons/discord.png" align="center" width="30" height="30">・[Support Server Invite Link](https://discord.com/invite/3gtJ33cZDH)
+<img src="src/Utilities/Github/icons/discord.png" align="high" width="15" height="15">・[Support Server Invite Link](https://discord.com/invite/3gtJ33cZDH)
 
 <h2> <img src="src/Utilities/Github/Banners/features_banner.png" width="225" height="225"> </h2>
 
