@@ -14,16 +14,15 @@ I got tired of relying on bots that constantly went offline or became unusable, 
 ***We are hoping to find more devolopers as passionate about the project as we are.***
 
 (This project uses dotdatabase made by NZ-Linix)  
-https://www.npmjs.com/package/dotdatabase  
-https://github.com/NZ-Linix/dotdatabase  
+[Source Code](https://github.com/NZ-Linix/dotdatabase)  
 
-〉**This code is free to use.**  
-〉**Hosted on a Rasberry Pi**  
-〉**Created by Evilsaint1022 (Owner, Developer) & NZ-Linix (Owner, Developer)**  
+**This code is free to use.**  
+**Hosted on a Rasberry Pi**  
+**Created by Evilsaint1022 (Owner, Developer) & NZ-Linix (Owner, Developer)**  
 
 <h2> <img src="src/Utilities/Github/Banners/support_banner.png" width="300" height="300"> </h2>
 
-__If you need help with the bot or the code or want to report a bug, feel free to DM us on Discord:__  
+If you need help with the bot or the code or want to report a bug, feel free to DM us on discord:  
 **`@evilsaint1022` & `@nz_linix`**  
 
 <img src="src/Utilities/Github/icons/discord.png" align="center" width="30" height="30">・[Support Server Invite Link](https://discord.com/invite/3gtJ33cZDH)
@@ -57,15 +56,15 @@ __If you need help with the bot or the code or want to report a bug, feel free t
 _**CheekyCharlie** uses **`Application`** & **`Prefix`** commands._   
 
 **Type `/set-whitelisted-roles` to set the whitelisted role.**  
-_Setting the whitelisted role gives that role access to the whitelisted commands._
+_Setting the whitelisted role gives that role access to the whitelisted commands._   
 
 - **`/help`** - Help command that displays all commands.   
 - **`/ping`** - Checks **CheekyCharlie** reply latency.   
 
-*That’s it* — you’re ready to use **CheekyCharlie** in you're discord server!
+*That’s it* — you’re ready to use **CheekyCharlie** in you're discord server!   
 
-**__If you want to learn how to host the bot yourself?
-Please check out our [Wiki](https://github.com/Evilsaint1022/CheekyCharlie/wiki).__**
+> **__If you want to learn how to host the bot yourself?  
+> Please check out our [Wiki](https://github.com/Evilsaint1022/CheekyCharlie/wiki).__**   
 
 <h2> <img src="src/Utilities/Github/Banners/commands_banner.png" width="485" height="485"> </h2>
 
