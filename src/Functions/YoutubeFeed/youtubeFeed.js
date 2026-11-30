@@ -263,6 +263,7 @@ async function CheckYouTubeFeeds(client) {
         for (const Guild of client.guilds.cache.values()) {
 
             const GuildId = Guild.id;
+            const GuildName = Guild.name;
 
             // Retrieve this guild's YouTube feeds.
             const YouTubeChannels = await db.youtube.get(GuildId);
@@ -309,7 +310,7 @@ async function CheckYouTubeFeeds(client) {
 
                         // Feed recovered after being reported as failing.
                         if ((FeedFailures.get(FailureKey) || 0) >= FAILURE_LOG_THRESHOLD) {
-                            console.log(`[🔴] [YOUTUBE-FEED] Feed for ${YouTubeHandle} in guild ${GuildId} is working again.`);
+                            console.log(`[🔴] [YOUTUBE-FEED] [${new Date().toLocaleDateString("en-NZ", {timeZone: 'Pacific/Auckland'})}] [${new Date().toLocaleTimeString("en-NZ", { timeZone: "Pacific/Auckland" })}] ${GuildName} ${GuildId} - Feed for ${YouTubeHandle} in guild ${GuildId} is working again.`);
                         }
 
                         FeedFailures.delete(FailureKey);
@@ -356,7 +357,7 @@ async function CheckYouTubeFeeds(client) {
                         // Send oldest videos first.
                         VideosToSend.reverse();
 
-                        console.log(`[🔴] [YOUTUBE-FEED] Found ${VideosToSend.length} new videos for ${YouTubeHandle}.`);
+                        console.log(`[🔴] [YOUTUBE-FEED] [${new Date().toLocaleDateString("en-NZ", {timeZone: 'Pacific/Auckland'})}] [${new Date().toLocaleTimeString("en-NZ", { timeZone: "Pacific/Auckland" })}] ${GuildName} ${GuildId} - Found ${VideosToSend.length} new videos for ${YouTubeHandle}.`);
 
                         // Send videos to Discord.
                         for (const Video of VideosToSend) {
@@ -375,11 +376,11 @@ async function CheckYouTubeFeeds(client) {
 
                                 await db.youtubesent.set(DatabaseKey, SentVideos);
 
-                                console.log(`[🔴] [YOUTUBE-FEED] Sent video: ${Video.link}`);
+                                console.log(`[🔴] [YOUTUBE-FEED] [${new Date().toLocaleDateString("en-NZ", {timeZone: 'Pacific/Auckland'})}] [${new Date().toLocaleTimeString("en-NZ", { timeZone: "Pacific/Auckland" })}] ${GuildName} ${GuildId} - Sent video: ${Video.link}`);
 
                             } catch (Error) {
 
-                                console.error(`[🔴] [YOUTUBE-FEED] Failed to send video: ${Video.link}`, Error.message);
+                                console.error(`[🔴] [YOUTUBE-FEED] [${new Date().toLocaleDateString("en-NZ", {timeZone: 'Pacific/Auckland'})}] [${new Date().toLocaleTimeString("en-NZ", { timeZone: "Pacific/Auckland" })}] ${GuildName} ${GuildId} - Failed to send video: ${Video.link}`, Error.message);
 
                                 // Don't mark an unsuccessful send as sent.
                                 break;
@@ -394,7 +395,7 @@ async function CheckYouTubeFeeds(client) {
 
                         // Log once when the threshold is reached, not on every failed check.
                         if (Failures === FAILURE_LOG_THRESHOLD) {
-                            console.error(`[🔴] [YOUTUBE-FEED] Feed for ${YouTubeHandle} in guild ${GuildId} failed ${Failures} checks in a row:`, Error.message);
+                            console.error(`[🔴] [YOUTUBE-FEED] [${new Date().toLocaleDateString("en-NZ", {timeZone: 'Pacific/Auckland'})}] [${new Date().toLocaleTimeString("en-NZ", { timeZone: "Pacific/Auckland" })}] ${GuildName} ${GuildId} - Feed for ${YouTubeHandle} in guild ${GuildId} failed ${Failures} checks in a row:`, Error.message);
                         }
                     }
                 }
