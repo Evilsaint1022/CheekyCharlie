@@ -25,7 +25,7 @@ I got tired of relying on bots that constantly went offline or became unusable, 
 If you need help with the bot or the code or want to report a bug, feel free to DM us on discord:  
 **`@evilsaint1022` & `@nz_linix`**  
 
-<img src="src/Utilities/Github/icons/discord.png" align="high" width="15" height="15">・[Support Server Invite Link](https://discord.com/invite/3gtJ33cZDH)
+<img src="src/Utilities/Github/icons/discord.png" align="high" width="15" height="15">  [Support Server Invite Link](https://discord.com/invite/3gtJ33cZDH)
 
 <h2> <img src="src/Utilities/Github/Banners/features_banner.png" width="225" height="225"> </h2>
 
