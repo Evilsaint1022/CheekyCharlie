@@ -364,19 +364,17 @@ async function CheckYouTubeFeeds(client) {
 
                             try {
 
-                                await DiscordChannel.send({
-                                    content: Video.link
-                                });
-
-                                // Wait before sending the next post.
-                                await sleep(POST_DELAY);
+                                await DiscordChannel.send(`**_🔴 [${Video.title}](${Video.link})_**`);
 
                                 // Save the sent video link.
                                 SentVideos.push(Video.link);
 
                                 await db.youtubesent.set(DatabaseKey, SentVideos);
 
-                                console.log(`[🔴] [YOUTUBE-FEED] [${new Date().toLocaleDateString("en-NZ", {timeZone: 'Pacific/Auckland'})}] [${new Date().toLocaleTimeString("en-NZ", { timeZone: "Pacific/Auckland" })}] ${GuildName} ${GuildId} - Sent video: ${Video.link}`);
+                                console.log(`[🔴] [YOUTUBE-FEED] [${new Date().toLocaleDateString("en-NZ", {timeZone: 'Pacific/Auckland'})}] [${new Date().toLocaleTimeString("en-NZ", { timeZone: "Pacific/Auckland" })}] ${GuildName} ${GuildId} - Sent video new video to (${DiscordChannel.name} ${DiscordChannel.id}) - ${Video.link}`);
+
+                                // Wait before sending the next post.
+                                await sleep(POST_DELAY);
 
                             } catch (Error) {
 

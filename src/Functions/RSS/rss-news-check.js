@@ -26,6 +26,11 @@ async function runRSSNews(client) {
                 const serverName = guild.name;
                 const serverId   = guild.id;
 
+                // Delay between sending YouTube posts.
+                const POST_DELAY = 10000; // 10 seconds
+
+                const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));
+
                 const rssChannel = await db.settings.get(`${serverId}.rssNewsChannel`);
 
                 if (!rssChannel) continue;
@@ -35,7 +40,7 @@ async function runRSSNews(client) {
 
                 for ( const topic of rssTopics ) {
                     if ( !topic || !topic.url || !topic.name || typeof topic.url !== 'string' ) {
-                        console.error(`[🗞️] [RSS FEED] [${new Date().toLocaleDateString("en-NZ", {timeZone: 'Pacific/Auckland'})}] [${new Date().toLocaleTimeString("en-NZ", { timeZone: "Pacific/Auckland" })}] Invalid topic or URL for server: ${serverName} (${serverId})`);
+                        console.error(`[🗞️] [RSS FEED] [${new Date().toLocaleDateString("en-NZ", {timeZone: 'Pacific/Auckland'})}] [${new Date().toLocaleTimeString("en-NZ", { timeZone: "Pacific/Auckland" })}] Invalid topic or URL for server: ${serverName} ${serverId}`);
                         continue;
                     }
 
@@ -51,9 +56,11 @@ async function runRSSNews(client) {
                             continue;
                         }
 
-                        await channel.send(`# **[${newItem.title}](${newItem.url})**`);
+                        await channel.send(`**_🗞️ [${newItem.title}](${newItem.url})_**`);
+                        console.log(`[🗞️] [RSS FEED] [${new Date().toLocaleDateString("en-NZ", {timeZone: 'Pacific/Auckland'})}] [${new Date().toLocaleTimeString("en-NZ", { timeZone: "Pacific/Auckland" })}] ${serverName} ${serverId} - Sent RSS link to (${channel.name} ${channel.id}) - ${newItem.url}`);
 
-                        console.log(`[🗞️] [RSS FEED] [${new Date().toLocaleDateString("en-NZ", {timeZone: 'Pacific/Auckland'})}] [${new Date().toLocaleTimeString("en-NZ", { timeZone: "Pacific/Auckland" })}] ${serverName} ${serverId} Sent RSS link to ${rssChannel} - ${newItem.url}`);
+                        // Wait before sending the next post.
+                        await sleep(POST_DELAY);
                     }
                 }
 
