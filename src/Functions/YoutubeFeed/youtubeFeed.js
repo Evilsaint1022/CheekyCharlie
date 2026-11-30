@@ -247,7 +247,13 @@ async function FetchYouTubeRSS(YouTubeHandle, ChannelId) {
 // -----------------------------------------------------------------------------------------------------
 // Check YouTube Feeds
 
+
 async function CheckYouTubeFeeds(client) {
+
+    // Delay between sending YouTube posts.
+    const POST_DELAY = 10000; // 10 seconds
+
+    const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));
 
     // console.log('[🔴] [YOUTUBE-FEED] Checking YouTube feeds...');
 
@@ -265,118 +271,131 @@ async function CheckYouTubeFeeds(client) {
 
             for (const Feed of YouTubeChannels) {
 
-                const FailureKey = `${GuildId}.${Feed.youtubeChannelId}.${Feed.discordChannelId}`;
+                const {
+                    youtubeChannelId,
+                    discordChannelId
+                } = Feed;
 
-                try {
+                if (!youtubeChannelId || !discordChannelId) continue;
 
-                    const {
-                        youtubeChannelId,
-                        discordChannelId
-                    } = Feed;
+                // Support multiple YouTube channels.
+                const YouTubeHandles = Array.isArray(youtubeChannelId)
+                    ? youtubeChannelId
+                    : [youtubeChannelId];
 
-                    if (!youtubeChannelId || !discordChannelId) continue;
+                for (const YouTubeHandle of YouTubeHandles) {
 
-                    // Find Discord destination channel.
-                    const DiscordChannel = await client.channels.fetch(discordChannelId)
-                        .catch(() => null);
+                    const FailureKey = `${GuildId}.${YouTubeHandle}.${discordChannelId}`;
 
-                    if (
-                        !DiscordChannel ||
-                        !DiscordChannel.isTextBased() ||
-                        typeof DiscordChannel.send !== 'function'
-                    ) {
-                        // console.log(`[🔴] [YOUTUBE-FEED] Invalid Discord channel: ${discordChannelId}`);
-                        continue;
-                    }
+                    try {
 
-                    // Retrieve YouTube videos.
-                    const Videos = await FetchYouTubeVideos(youtubeChannelId);
+                        if (!YouTubeHandle) continue;
 
-                    // Feed recovered after being reported as failing.
-                    if ((FeedFailures.get(FailureKey) || 0) >= FAILURE_LOG_THRESHOLD) {
-                        console.log(`[🔴] [YOUTUBE-FEED] Feed for ${youtubeChannelId} in guild ${GuildId} is working again.`);
-                    }
+                        // Find Discord destination channel.
+                        const DiscordChannel = await client.channels.fetch(discordChannelId)
+                            .catch(() => null);
 
-                    FeedFailures.delete(FailureKey);
-
-                    // console log for testing.
-                    // console.log(`[🔴] [YOUTUBE-FEED] Retrieved ${Videos.length} videos for ${youtubeChannelId}.`);
-
-                    if (!Videos.length) continue;
-
-                    // Database key for this guild and YouTube channel.
-                    const DatabaseKey = `${GuildId}.${youtubeChannelId}`;
-
-                    // Retrieve previously sent video links.
-                    let SentVideos = await db.youtubesent.get(DatabaseKey);
-
-                    // Dev Testing Section ----------------------------------------------
-                    // console.log('[🔴] [YOUTUBE-FEED] Database key:', DatabaseKey);
-                    // console.log('[🔴] [YOUTUBE-FEED] Existing history:', SentVideos);
-                    // console.log('[🔴] [YOUTUBE-FEED] History type:', typeof SentVideos);
-                    // -------------------------------------------------------------------
-
-                    if (!Array.isArray(SentVideos)) {
-                        SentVideos = [];
-                    }
-
-                    // Sort videos by publication date (newest first).
-                    const SortedVideos = [...Videos].sort((a, b) => {
-                        return new Date(b.published || 0) - new Date(a.published || 0);
-                    });
-
-                    // Only consider the 5 latest videos overall.
-                    const LatestVideos = SortedVideos.slice(0, INITIAL_VIDEO_LIMIT);
-
-                    // Identify which of the latest 5 haven't already been sent.
-                    let VideosToSend = LatestVideos.filter(
-                        Video => !SentVideos.includes(Video.link)
-                    );
-
-                    // Return if all latest 5 videos have already been sent.
-                    if (VideosToSend.length === 0) {
-                        continue;
-                    }
-
-                    // Send oldest videos first.
-                    VideosToSend.reverse();
-
-                    console.log(`[🔴] [YOUTUBE-FEED] Found ${VideosToSend.length} new videos for ${youtubeChannelId}.`);
-
-                    // Send videos to Discord.
-                    for (const Video of VideosToSend) {
-
-                        try {
-
-                            await DiscordChannel.send({
-                                content: Video.link
-                            });
-
-                            // Save the sent video link.
-                            SentVideos.push(Video.link);
-
-                            await db.youtubesent.set(DatabaseKey, SentVideos);
-
-                            console.log(`[🔴] [YOUTUBE-FEED] Sent video: ${Video.link}`);
-
-                        } catch (Error) {
-
-                            console.error(`[🔴] [YOUTUBE-FEED] Failed to send video: ${Video.link}`, Error.message);
-
-                            // Don't mark an unsuccessful send as sent.
-                            break;
+                        if (
+                            !DiscordChannel ||
+                            !DiscordChannel.isTextBased() ||
+                            typeof DiscordChannel.send !== 'function'
+                        ) {
+                            // console.log(`[🔴] [YOUTUBE-FEED] Invalid Discord channel: ${discordChannelId}`);
+                            continue;
                         }
-                    }
 
-                } catch (Error) {
+                        // Retrieve YouTube videos.
+                        const Videos = await FetchYouTubeVideos(YouTubeHandle);
 
-                    const Failures = (FeedFailures.get(FailureKey) || 0) + 1;
+                        // Feed recovered after being reported as failing.
+                        if ((FeedFailures.get(FailureKey) || 0) >= FAILURE_LOG_THRESHOLD) {
+                            console.log(`[🔴] [YOUTUBE-FEED] Feed for ${YouTubeHandle} in guild ${GuildId} is working again.`);
+                        }
 
-                    FeedFailures.set(FailureKey, Failures);
+                        FeedFailures.delete(FailureKey);
 
-                    // Log once when the threshold is reached, not on every failed check.
-                    if (Failures === FAILURE_LOG_THRESHOLD) {
-                        console.error(`[🔴] [YOUTUBE-FEED] Feed for ${Feed.youtubeChannelId} in guild ${GuildId} failed ${Failures} checks in a row:`, Error.message);
+                        // console log for testing.
+                        // console.log(`[🔴] [YOUTUBE-FEED] Retrieved ${Videos.length} videos for ${YouTubeHandle}.`);
+
+                        if (!Videos.length) continue;
+
+                        // Database key for this guild and YouTube channel.
+                        const DatabaseKey = `${GuildId}.${YouTubeHandle}`;
+
+                        // Retrieve previously sent video links.
+                        let SentVideos = await db.youtubesent.get(DatabaseKey);
+
+                        // Dev Testing Section ----------------------------------------------
+                        // console.log('[🔴] [YOUTUBE-FEED] Database key:', DatabaseKey);
+                        // console.log('[🔴] [YOUTUBE-FEED] Existing history:', SentVideos);
+                        // console.log('[🔴] [YOUTUBE-FEED] History type:', typeof SentVideos);
+                        // -------------------------------------------------------------------
+
+                        if (!Array.isArray(SentVideos)) {
+                            SentVideos = [];
+                        }
+
+                        // Sort videos by publication date (newest first).
+                        const SortedVideos = [...Videos].sort((a, b) => {
+                            return new Date(b.published || 0) - new Date(a.published || 0);
+                        });
+
+                        // Only consider the 5 latest videos overall.
+                        const LatestVideos = SortedVideos.slice(0, INITIAL_VIDEO_LIMIT);
+
+                        // Identify which of the latest 5 haven't already been sent.
+                        let VideosToSend = LatestVideos.filter(
+                            Video => !SentVideos.includes(Video.link)
+                        );
+
+                        // Return if all latest 5 videos have already been sent.
+                        if (VideosToSend.length === 0) {
+                            continue;
+                        }
+
+                        // Send oldest videos first.
+                        VideosToSend.reverse();
+
+                        console.log(`[🔴] [YOUTUBE-FEED] Found ${VideosToSend.length} new videos for ${YouTubeHandle}.`);
+
+                        // Send videos to Discord.
+                        for (const Video of VideosToSend) {
+
+                            try {
+
+                                await DiscordChannel.send({
+                                    content: Video.link
+                                });
+
+                                // Wait before sending the next post.
+                                await sleep(POST_DELAY);
+
+                                // Save the sent video link.
+                                SentVideos.push(Video.link);
+
+                                await db.youtubesent.set(DatabaseKey, SentVideos);
+
+                                console.log(`[🔴] [YOUTUBE-FEED] Sent video: ${Video.link}`);
+
+                            } catch (Error) {
+
+                                console.error(`[🔴] [YOUTUBE-FEED] Failed to send video: ${Video.link}`, Error.message);
+
+                                // Don't mark an unsuccessful send as sent.
+                                break;
+                            }
+                        }
+
+                    } catch (Error) {
+
+                        const Failures = (FeedFailures.get(FailureKey) || 0) + 1;
+
+                        FeedFailures.set(FailureKey, Failures);
+
+                        // Log once when the threshold is reached, not on every failed check.
+                        if (Failures === FAILURE_LOG_THRESHOLD) {
+                            console.error(`[🔴] [YOUTUBE-FEED] Feed for ${YouTubeHandle} in guild ${GuildId} failed ${Failures} checks in a row:`, Error.message);
+                        }
                     }
                 }
             }
