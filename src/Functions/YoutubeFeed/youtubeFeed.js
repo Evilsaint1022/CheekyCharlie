@@ -369,7 +369,7 @@ async function CheckYouTubeFeeds(client) {
                                 .replace(/\p{Extended_Pictographic}/gu, '')
                                 .trim();
 
-                                await DiscordChannel.send(`**_🔴 [${CleanTitle}](${Video.link})_**`);
+                                await DiscordChannel.send(`**🔴 [${CleanTitle}](${Video.link})**`);
 
                                 // Save the sent video link.
                                 SentVideos.push(Video.link);

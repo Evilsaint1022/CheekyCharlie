@@ -56,7 +56,7 @@ async function runRSSNews(client) {
                             continue;
                         }
 
-                        await channel.send(`**_🗞️ [${newItem.title}](${newItem.url})_**`);
+                        await channel.send(`**🗞️ [${newItem.title}](${newItem.url})**`);
                         console.log(`[🗞️] [RSS FEED] [${new Date().toLocaleDateString("en-NZ", {timeZone: 'Pacific/Auckland'})}] [${new Date().toLocaleTimeString("en-NZ", { timeZone: "Pacific/Auckland" })}] ${serverName} ${serverId} - Sent RSS link to (${channel.name} ${channel.id}) - ${newItem.url}`);
 
                         // Wait before sending the next post.
