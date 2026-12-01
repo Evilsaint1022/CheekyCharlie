@@ -27,7 +27,7 @@ If you need help with the bot or the code or want to report a bug, feel free to 
 
 [https://discord.com/invite/four-square](https://discord.com/invite/3gtJ33cZDH)
 
-## 🤍 <ins> Features </ins> 🤍  
+## 🤍 <ins> Features </ins> 🤍 
 - **Custom AI-Responses**  
 - **Verification System**  
 - **Full Economy System**  
@@ -50,9 +50,11 @@ If you need help with the bot or the code or want to report a bug, feel free to 
 - **Temporary Voice Channels**   
 - **AI NSFW Content Filtering**   
 
-## 🤍 <ins> Getting Started </ins> 🤍
+> **Some features may be buggy!**  
+> **Make sure to report any bugs or issues with CheekyCharlie.**  
 
-_**CheekyCharlie** uses **`Application`** & **`Prefix`** commands._   
+## 🤍 <ins> Getting Started </ins> 🤍
+Read the `Command Documentation` to learn how the commands work!
 
 **Type `/set-whitelisted-roles` to set the whitelisted role.**  
 _Setting the whitelisted role gives that role access to the whitelisted commands._   
@@ -65,8 +67,7 @@ _Setting the whitelisted role gives that role access to the whitelisted commands
 > **__If you want to learn how to host the bot yourself?  
 > Please check out our [Wiki](https://github.com/Evilsaint1022/CheekyCharlie/wiki).__**   
 
-## 🤍 <ins> Application & Prefix Commands </ins> 🤍
-
+## 🤍 <ins> Commands Documentation </ins> 🤍  
 _**CheekyCharlie** — **`Application`** & **`Prefix`** Commands Documentation._  
 
 <details><summary> <ins><strong>Owner Prefix Commands</strong></ins>  
@@ -407,3 +408,5 @@ _This is the message. Supports any Discord-native **markdown**._
 〉`/toggle-qotd` - toggles question of the day on or off.  
 
 </details>
+
+> **Please report any issues with any Application or Prefix commands!**  
