@@ -1,4 +1,4 @@
-<h2> <img src="src/Utilities/Github/Banners/cheekycharlie.png" width="600" height="600"> </h2>
+<h2> <img src="src/Utilities/Github/Banners/cheekycharlie.png" width="500" height="500"> </h2>
 
 ![Status](https://img.shields.io/badge/%20Status-%20Active-44cc11)
 ![Version](https://img.shields.io/badge/%20Version-%201.0.0-44cc11)
@@ -13,22 +13,21 @@ I got tired of relying on bots that constantly went offline or became unusable, 
 
 ***We are hoping to find more devolopers as passionate about the project as we are.***
 
-(This project uses dotdatabase made by NZ-Linix)  
-<img src="src/Utilities/Github/icons/github.png" align="high" width="15" height="15">  https://github.com/NZ-Linix/dotdatabase  
+(This project uses dotdatabase made by NZ-Linix)   
+https://github.com/NZ-Linix/dotdatabase  
 
 - **This code is free to use.**  
 - **Hosted on a Rasberry Pi**  
 - **Created by Evilsaint1022 (Owner, Developer) & NZ-Linix (Owner, Developer)**  
 
-<h2> <img src="src/Utilities/Github/Banners/support_banner.png" width="300" height="300"> </h2>
+## 🤍 <ins> Support Server </ins> 🤍
 
 If you need help with the bot or the code or want to report a bug, feel free to DM us on discord:  
 **`@evilsaint1022` & `@nz_linix`**  
 
-<img src="src/Utilities/Github/icons/discord.png" align="high" width="15" height="15">  [Support Server Invite Link](https://discord.com/invite/3gtJ33cZDH)
+[https://discord.com/invite/four-square](https://discord.com/invite/3gtJ33cZDH)
 
-<h2> <img src="src/Utilities/Github/Banners/features_banner.png" width="225" height="225"> </h2>
-
+## 🤍 <ins> Features </ins> 🤍  
 - **Custom AI-Responses**  
 - **Verification System**  
 - **Full Economy System**  
@@ -51,7 +50,7 @@ If you need help with the bot or the code or want to report a bug, feel free to 
 - **Temporary Voice Channels**   
 - **AI NSFW Content Filtering**   
 
-<h2> <img src="src/Utilities/Github/Banners/started_banner.png" width="300" height="300"> </h2>
+## 🤍 <ins> Getting Started </ins> 🤍
 
 _**CheekyCharlie** uses **`Application`** & **`Prefix`** commands._   
 
@@ -66,7 +65,7 @@ _Setting the whitelisted role gives that role access to the whitelisted commands
 > **__If you want to learn how to host the bot yourself?  
 > Please check out our [Wiki](https://github.com/Evilsaint1022/CheekyCharlie/wiki).__**   
 
-<h2> <img src="src/Utilities/Github/Banners/commands_banner.png" width="485" height="485"> </h2>
+## 🤍 <ins> Application & Prefix Commands </ins> 🤍
 
 _**CheekyCharlie** — **`Application`** & **`Prefix`** Commands Documentation._  
 
