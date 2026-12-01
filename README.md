@@ -20,14 +20,14 @@ https://github.com/NZ-Linix/dotdatabase
 - **Hosted on a Rasberry Pi**  
 - **Created by Evilsaint1022 (Owner, Developer) & NZ-Linix (Owner, Developer)**  
 
-## 🤍 <ins> Support Server </ins> 🤍
+## 🤍 <ins>Support Server</ins> 🤍
 
 If you need help with the bot or the code or want to report a bug, feel free to DM us on discord:  
 **`@evilsaint1022` & `@nz_linix`**  
 
 [https://discord.com/invite/four-square](https://discord.com/invite/3gtJ33cZDH)
 
-## 🤍 <ins> Features </ins> 🤍 
+## 🤍 <ins>Features</ins> 🤍 
 - **Custom AI-Responses**  
 - **Verification System**  
 - **Full Economy System**  
@@ -53,7 +53,7 @@ If you need help with the bot or the code or want to report a bug, feel free to 
 > **Some features may be buggy!**  
 > **Make sure to report any bugs or issues with CheekyCharlie.**  
 
-## 🤍 <ins> Getting Started </ins> 🤍
+## 🤍 <ins>Getting Started</ins> 🤍
 Read the `Command Documentation` to learn how the commands work!
 
 **Type `/set-whitelisted-roles` to set the whitelisted role.**  
@@ -67,7 +67,7 @@ _Setting the whitelisted role gives that role access to the whitelisted commands
 > **__If you want to learn how to host the bot yourself?  
 > Please check out our [Wiki](https://github.com/Evilsaint1022/CheekyCharlie/wiki).__**   
 
-## 🤍 <ins> Commands Documentation </ins> 🤍  
+## 🤍 <ins>Commands Documentation</ins> 🤍  
 _**CheekyCharlie** — **`Application`** & **`Prefix`** Commands Documentation._  
 
 <details><summary> <ins><strong>Owner Prefix Commands</strong></ins>  
