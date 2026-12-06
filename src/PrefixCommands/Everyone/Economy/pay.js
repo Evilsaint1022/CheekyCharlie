@@ -79,97 +79,12 @@ module.exports = {
     const sender = message.author;
     const middle = `· · - ┈┈━━━━━━ ˚ . 🌿 . ˚ ━━━━━━┈┈ - · ·`;
 
-    // --------------------
-    // Argument parsing
-    // --------------------
-    const isTaxPay = args.includes("tax");
-    const filteredArgs = args.filter(a => a !== "tax");
-
     // IMPORTANT: use filteredArgs from here onward
     const user =
       message.mentions.users.first() ||
-      message.guild.members.cache.get(filteredArgs[0])?.user;
+      message.guild.members.cache.get(args[0])?.user;
 
-    const amount = parseAmount(filteredArgs[1]);
-
-    // ------------------------------------------------------
-    // 🧾 TAX MODE HANDLER
-    // ------------------------------------------------------
-
-    if (isTaxPay) {
-
-      const senderNewKey = `${sender.id}.balance`;
-      const senderBalance = (await db.wallet.get(senderNewKey)) || 0;
-
-      const taxDebt = Number(await db.tax.get(`${sender.id}.tax`) || 0);
-      const amount = parseAmount(args[1]);
-
-      if (!amount || isNaN(amount)) {
-        return message.reply("❌ Please provide a valid amount.\nExample: `?pay tax 100`");
-      }
-
-      if (taxDebt <= 0) {
-        return message.reply("✅ You do not have any tax to pay.");
-      }
-
-      if (senderBalance < amount) {
-        return message.reply(
-          `❌ You don't have enough funds.\n🧾 Tax Due: ${custom || ferns} ${taxDebt.toLocaleString()}`
-        );
-      }
-
-      const payAmount = Math.min(amount, taxDebt);
-
-      const newBalance = senderBalance - payAmount;
-      const newTax = taxDebt - payAmount;
-
-      await db.wallet.set(senderNewKey, newBalance );
-      await db.tax.set(`${sender.id}.tax`, newTax);
-      await db.tax.set(`${sender.id}.lastpayed`, Date.now());
-
-      const formattedpay = formatAmount(payAmount);
-      const formattedtax = formatAmount(newTax)
-
-        // Spacing Formatting for the embed message! -------------
-        let spacing = ``;
-
-        // Debug Console Log
-        // console.log(formattedBalance.length);
-
-        if (formattedpay.length === 6) {
-            spacing = "    "
-        } else if (formattedpay.length === 5) {
-            spacing = "     "
-        } else if (formattedpay.length === 4) {
-            spacing = "     "
-        } else if (formattedpay.length === 3) {
-           spacing = "     " 
-        } else if (formattedpay.length === 2) {
-            spacing = "      "
-        } else if (formattedpay.length === 1) {
-            spacing = "       "
-        } else if (formattedpay.length === 0) {
-            spacing = "        "
-        };
-        // --------------------------------------------------------
-
-      const taxembed = new EmbedBuilder()
-        .setTitle(`***🧾 \`Tax Payment Successful\`***`)
-        .setColor(0x207e37)
-        .setDescription(
-          `${middle}\n` +
-          `ㅤ💰 **__Paid Amount:__ㅤ ⏰ __Remaining Tax:__**\n` +
-          `ㅤ***${custom || ferns}・\`${formattedpay}\`${spacing}${custom || ferns}・\`${formattedtax}\`***\n` +
-          `${middle}\n`
-        )
-        .setFooter({ text: `ㅤ 🌿 Inland Revenue Department 🌿` })
-        .setThumbnail(sender.displayAvatarURL({ dynamic: true }))
-
-      // Console Logs
-      console.log(`[🌿] [PAY TAX] [${new Date().toLocaleDateString("en-NZ", {timeZone: 'Pacific/Auckland'})}] [${new Date().toLocaleTimeString("en-NZ", { timeZone: "Pacific/Auckland" })}] ${message.guild.name} ${message.guild.id} ${sender.username} paid ${payAmount.toLocaleString()} ${customname || fernsname} towards their tax's`);
-
-      return message.reply({ embeds: [taxembed] });
-    }
+    const amount = parseAmount(args[1]);
 
     if (!user) {
       return message.reply("❌ Please mention a valid user.\nUsage: `?pay @user <amount>`");
@@ -229,7 +144,7 @@ module.exports = {
 
       const formattedamount = formatAmount(amount)
 
-              // Spacing Formatting for the embed message! -------------
+        // Spacing Formatting for the embed message! -------------
         let spacing = ``;
 
         // Debug Console Log
@@ -261,7 +176,7 @@ module.exports = {
           `ㅤ ***${custom || ferns}・\`${formattedamount}\`${spacing}\`${user.username}\`***\n` +
           `${middle}\n`
         )
-        .setFooter({ text: ` 🌿 ${sender.username} -> ${sender.id} 🌿` })
+        .setFooter({ text: `🌿 ${sender.username} -> ${user.username} 🌿` })
         .setThumbnail(sender.displayAvatarURL({ dynamic: true }))
 
       // ------------------------------------------------------

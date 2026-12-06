@@ -71,7 +71,6 @@ const db = {
     stolen: new DotDB("./src/Utilities/Storage/Economy/Stolen/stolen.json"),
     lives: new DotDB("./src/Utilities/Storage/Settings/Lives/lives.json"),
     workers: new DotDB("./src/Utilities/Storage/Economy/Jobs/workers.json"),
-    tax: new DotDB("./src/Utilities/Storage/Economy/Tax/tax.json"),
     stock: new DotDB("./src/Utilities/Storage/Economy/Stock/stock.json"),
     bankInterest: new DotDB("./src/Utilities/Storage/Bank-Interest/bankinterest.json"),
     halloween: new DotDB("./src/Utilities/Storage/Settings/Themes/Halloween/halloween.json"),
