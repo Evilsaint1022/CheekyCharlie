@@ -69,7 +69,7 @@
         {
           "command": "?pay",
           "description": "Pay other users Currency.",
-          "usage": "?pay @user | ?pay tax <amount>"
+          "usage": "?pay @user"
         },
         {
           "command": "?rob",
@@ -119,10 +119,6 @@
         }
       ],
       "economy_jobs": [
-        {
-          "command": "?tax",
-          "description": "Views how much tax you owe and when the last payment was made."
-        },
         {
           "command": "?jobs",
           "description": "Views all available jobs."

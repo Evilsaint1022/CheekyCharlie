@@ -103,7 +103,7 @@ _**CheekyCharlie** — **`Application`** & **`Prefix`** Commands Documentation._
 〉`?level` - Check your current level or check another users by using `?level @user`.  
 〉`?levelroles` - Displays all level roles set for guild.  
 〉`?pick` - Picks Currency when the drop party's drops.  
-〉`?pay` - Pay other users Currency by using `?pay @user` & `?pay tax <amount>`  
+〉`?pay` - Pay other users Currency by using `?pay @user`. 
 〉`?rob` - Rob other users wallets by using `?rob @user`.  
 〉`?heist` - Rob other users banks by using `?heist @user`.  
 〉`?beg` - Begs for Currency by using `?beg` or `?bg`.  
@@ -119,7 +119,6 @@ _**CheekyCharlie** — **`Application`** & **`Prefix`** Commands Documentation._
 
 **<ins>Economy Jobs</ins>**
 
-〉`?tax` - Views how much tax you owe and when the last payment was made.  
 〉`?jobs` - Views all available jobs.  
 〉`?job-apply` - Apply for a available job by using `?job-apply` `jobname`.  
 〉`?work` - Start working and earning currency.  
