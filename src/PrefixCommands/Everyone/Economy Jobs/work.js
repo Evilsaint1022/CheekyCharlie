@@ -146,7 +146,7 @@ module.exports = {
         let balance = await db.wallet.get(`${userId}.balance`) || 0;
         let bank = await db.bank.get(`${userId}.bank`) || 0;
         
-        const IncludedTaxReward = reward - tax
+        const IncludedTaxReward = reward - tax;
 
         // Add reward
         balance += IncludedTaxReward;
@@ -200,7 +200,7 @@ module.exports = {
         const embed = new EmbedBuilder()
             .setTitle(`***🌿 \`${username} Worked!\` 🌿***`)
             .setDescription(
-                `${selectedJob.emoji} _${phrase}_ **${currency}${reward.toLocaleString()}**\n` +
+                `${selectedJob.emoji} _${phrase}_ **${currency}${IncludedTaxReward.toLocaleString()}**\n` +
                 `${middle}\n` +
                 `ㅤ **💰__Wallet__**    **🏦__Bank__**\n` +
                 `ㅤ ***${custom || ferns}・\`${formattedBalance}\`${spacing}${custom || ferns}・\`${formattedBank}\`***\n` +
