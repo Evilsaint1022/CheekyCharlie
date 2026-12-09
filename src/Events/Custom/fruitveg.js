@@ -48,23 +48,21 @@ module.exports = {
         // Check each produce name in the map
         for (const [produce, emoji] of Object.entries(produceEmojiMap)) {
             if (reactionCount >= MAX_REACTIONS) break;
-
-            if (words.includes(produce.toLowerCase())) {
+            const produceregex = new RegExp(`.*${produce}.*`, 'gi');
+            if (produceregex.test(words)) {
+                
                 try {
+
                     // 🔍 Re-fetch the message to ensure it still exists
-                    const fetchedMessage = await message.channel.messages
-                        .fetch(message.id)
-                        .catch(() => null);
+                    const fetchedMessage = await message.channel.messages.fetch(message.id).catch(() => null);
 
                     if (!fetchedMessage) return; // Message was deleted
-
-                    await fetchedMessage.react(emoji);
-
+                    await message.react(emoji);
                     reactionCount++;
 
-                    console.log(
-                        `[${emoji}] [FRUIT & VEGGIES] [${new Date().toLocaleDateString("en-NZ", {timeZone: 'Pacific/Auckland'})}] [${new Date().toLocaleTimeString('en-NZ', { timeZone: 'Pacific/Auckland' })}] ${message.guild.name} ${message.guild.id} - Reacted with ${emoji} ${produce} in ${message.channel.name} ${message.channel.id}`
-                    );
+                console.log(`[${emoji}] [FRUIT & VEGGIES] [${new Date().toLocaleDateString("en-NZ", {timeZone: 'Pacific/Auckland'})}] [${new Date().toLocaleTimeString('en-NZ', { timeZone: 'Pacific/Auckland' })}] ${message.guild.name} ${message.guild.id} - Reacted with ${emoji} ${produce} in ${message.channel.name} ${message.channel.id}`);
+                
+                return;
 
                 } catch (error) {
                 // Ignore Error: Unknown Emoji

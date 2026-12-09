@@ -33,7 +33,8 @@ const animalEmojiMap = {
     shark: '🦈',
     octopus: '🐙',
     crab: '🦀',
-    spider: '🕷️'
+    spider: '🕷️',
+    shrimp: '🦐'
 };
 
 // Max reactions per message
@@ -59,11 +60,11 @@ module.exports = {
 
         // Check each animal name in the map
         for (const [animal, emoji] of Object.entries(animalEmojiMap)) {
+            const animalregex = new RegExp(`.*${animal}.*`, 'gi');
             if (reactionCount >= MAX_REACTIONS) break; // Stop if limit reached
-            if (words.includes(animal.toLowerCase())) {
+            if (animalregex.test(words)) {
 
         try {
-
         // 🔍 Re-fetch the message to ensure it still exists
         const fetchedMessage = await message.channel.messages.fetch(message.id).catch(() => null);
         if (!fetchedMessage) return; // Message was deleted
