@@ -207,7 +207,7 @@ module.exports = {
                 `${middle}\n\n`
             )
             .setColor(0x207e37)
-            .setFooter({ text: `🌿 Current Job: ${selectedJob.name}`})
+            .setFooter({ text: `🌿 Current Job: ${selectedJob.name} 🌿`})
             .setThumbnail(message.author.displayAvatarURL({ dynamic: true }));
 
         await message.reply({

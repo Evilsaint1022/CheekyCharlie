@@ -31,9 +31,9 @@ module.exports = {
         const guildKey = `${guild.id}`;
         const userKey = `${targetUser.id}`;
 
-        const top = `**🌿 \`${targetUser.username}'s Level\` 🌿**`;
+        const top = `## **🌿 \`${targetUser.username}'s Level\` 🌿**`;
         const middle = `· · - ┈┈━━━━━━ ˚ . 🌿 . ˚ ━━━━━━┈┈ - · ·`;
-        const bottom = `🌿・Keep up the Good Work!`;
+        const bottom = `🌿 Keep up the Good Work! 🌿`;
 
         console.log(
             `[🌿] [LEVEL] [${new Date().toLocaleDateString("en-NZ", {timeZone: 'Pacific/Auckland'})}] ` +
@@ -56,16 +56,15 @@ module.exports = {
 
             const embed = new EmbedBuilder()
                 .setColor(0x207e37)
-                .setTitle(top)
                 .setThumbnail(targetUser.displayAvatarURL({ dynamic: true }))
             .setDescription(
-                `_You are viewing **${targetUser.username}'s** level._\n` +
+                `${top}\nYou are viewing **${targetUser.username}'s** level.\n` +
                 `${middle}\n` +
-                `ㅤ 〉**Level: \`${level.toLocaleString()}\`**\n` +
-                `ㅤ 〉**XP:  \`${xp.toLocaleString()}\` / \`${nextLevelXp.toLocaleString()}\`**\n` +
+                `ㅤㅤ〉**Level: \`${level.toLocaleString()}\`**\n` +
+                `ㅤㅤ〉**XP:  \`${xp.toLocaleString()}\` / \`${nextLevelXp.toLocaleString()}\`**\n` +
                 `${middle}\n`
             )
-            .setFooter({ text: '🌿・Keep Up the Good Work!' })
+            .setFooter({ text: `${bottom}` })
 
             return message.reply({ embeds: [embed] });
 
