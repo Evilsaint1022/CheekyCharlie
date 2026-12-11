@@ -24,6 +24,9 @@ function formatAmount(amount) {
 
 const pickedUsers = new Set();
 
+const MIN_REWARD = 250;
+const MAX_REWARD = 750;
+
 const middle = `· · - ┈┈━━━━━━ ˚ . 🌿 . ˚ ━━━━━━┈┈ - · ·`;
 const bar = `**─────────────────────────────────**`;
 
@@ -123,7 +126,8 @@ module.exports = {
                 console.error('Error fetching user balance:', error);
             }
 
-            let coinsEarned = Math.floor(Math.random() * 100) + 150; // 150–250
+            // Random Reward Amount
+            let coinsEarned = Math.floor(Math.random() * MIN_REWARD) + MAX_REWARD;
 
             // Booster role check
             const guildKey = `${guild.id}`;

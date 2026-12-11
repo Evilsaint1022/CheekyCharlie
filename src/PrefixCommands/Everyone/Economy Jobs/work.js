@@ -198,9 +198,8 @@ module.exports = {
 
         // Embed
         const embed = new EmbedBuilder()
-            .setTitle(`***🌿 \`${username} Worked!\` 🌿***`)
             .setDescription(
-                `${selectedJob.emoji} _${phrase}_ **${currency}${IncludedTaxReward.toLocaleString()}**\n` +
+                `## **🌿 \`${username} Worked!\` 🌿**\n${selectedJob.emoji} _${phrase}_ **${currency}${IncludedTaxReward.toLocaleString()}**\n` +
                 `${middle}\n` +
                 `ㅤ **💰__Wallet__**    **🏦__Bank__**\n` +
                 `ㅤ ***${custom || ferns}・\`${formattedBalance}\`${spacing}${custom || ferns}・\`${formattedBank}\`***\n` +

@@ -21,9 +21,9 @@ function formatAmount(amount) {
   return amount.toString();
 }
 
-const begCooldown = 10 * 1000; // 10 seconds
-const MIN_REWARD = 1;
-const MAX_REWARD = 15;
+const begCooldown = 60 * 1000; // 60 seconds Cooldown
+const MIN_REWARD = 500;
+const MAX_REWARD = 750;
 
 const begPhrases = [
     "A kind stranger tosses you",
@@ -112,7 +112,7 @@ module.exports = {
             );
         }
 
-        // Random reward (1–15)
+        // Random Reward Amount
         const reward = Math.floor(Math.random() * MAX_REWARD) + MIN_REWARD;
 
         // Random phrase
