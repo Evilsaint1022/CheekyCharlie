@@ -181,6 +181,7 @@ _**CheekyCharlie** — **`Application`** & **`Prefix`** Commands Documentation._
 
 **<ins>Other</ins>**
 
+〉`?afk` - Sets a afk status for when you go afk by using `?afk <customstatus>` / `?afk`.  
 〉`?help` - Help command that displays commands.  
 〉`?ping` - Check Bots Latency.  
 〉`?github` - Github link to CheeckyCharlies Repo.  

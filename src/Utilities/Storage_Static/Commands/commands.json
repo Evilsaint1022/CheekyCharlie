@@ -269,6 +269,10 @@
       ],
       "other": [
         {
+          "command": "?afk",
+          "description": "Sets a afk status for when you go afk by using `?afk <customstatus>` / `?afk`."
+        },
+        {
           "command": "?help",
           "description": "Help command that displays commands."
         },
