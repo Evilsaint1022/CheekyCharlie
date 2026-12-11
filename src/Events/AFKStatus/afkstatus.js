@@ -10,6 +10,10 @@ module.exports = {
         if (message.author.bot) return;
 
         const Author = message.author.id;
+        const AuthorName = message.author.tag;
+
+        const guildId = message.guild.id;
+        const guildName = message.guild.name;
 
         // CHECK IF AUTHOR IS AFK
         const AFKSTATUS = await db.afk_status.get(`${Author}.afkstatus`);
@@ -18,6 +22,8 @@ module.exports = {
 
             // REMOVE AFK STATUS
             await db.afk_status.delete(`${Author}`);
+
+            console.log(`[🌿] [AFK_STATUS] [${new Date().toLocaleDateString("en-NZ", {timeZone: 'Pacific/Auckland'})}] [${new Date().toLocaleTimeString("en-NZ", { timeZone: "Pacific/Auckland" })}] ${guildName} ${guildId} ${AuthorName}'s AFK Status Has Been Removed!`);
 
             // NOTIFY AUTHOR
             await message.reply('Welcome back! Your AFK status has been removed.');

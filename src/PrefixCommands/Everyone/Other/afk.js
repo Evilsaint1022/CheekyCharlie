@@ -42,7 +42,7 @@ module.exports = {
 
         await message.reply(`_You have set your afk status to ${messageContent}_`)
 
-        console.log(`[🌿] [AFK_STATUS] [${new Date().toLocaleDateString("en-NZ", {timeZone: 'Pacific/Auckland'})}] [${new Date().toLocaleTimeString("en-NZ", { timeZone: "Pacific/Auckland" })}] ${guildName} ${guildId} ${message.author.tag} used the afk command. AFK STATUS: ${messageContent}`);
+        console.log(`[🌿] [AFK] [${new Date().toLocaleDateString("en-NZ", {timeZone: 'Pacific/Auckland'})}] [${new Date().toLocaleTimeString("en-NZ", { timeZone: "Pacific/Auckland" })}] ${guildName} ${guildId} ${message.author.tag} used the afk command. AFK STATUS: ${messageContent}`);
 
     }
 };
