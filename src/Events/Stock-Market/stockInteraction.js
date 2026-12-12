@@ -212,26 +212,27 @@ module.exports = {
                 });
             }
 
+            // Validate the holdings cap BEFORE taking any money
+            const currentHoldings = await db.stock.get(`${userId}.holdings`) || 0;
+            const canbuyamount = Math.max(0, 5000 - currentHoldings);
+            if (canbuyamount === 0) {
+                return interaction.update({
+                    components: [buildStatusContainer(`❌ You already have ${currentHoldings.toLocaleString()} FernCoins!`)],
+                    flags: MessageFlags.IsComponentsV2
+                });
+            }
+            if (amount > canbuyamount) {
+                return interaction.update({
+                    components: [buildStatusContainer(`❌ You can only buy ${canbuyamount.toLocaleString()} FernCoins!`)],
+                    flags: MessageFlags.IsComponentsV2
+                });
+            }
+
             // Deduct from wallet first, overflow into bank
             const walletDeduction = Math.min(currentWallet, cost);
             const bankDeduction = cost - walletDeduction;
             await db.wallet.set(`${userId}.balance`, currentWallet - walletDeduction);
             if (bankDeduction > 0) await db.bank.set(`${userId}.bank`, currentBank - bankDeduction);
-
-            const currentHoldings = await db.stock.get(`${userId}.holdings`) || 0;
-            const canbuyamount = 5000 - currentHoldings;
-            if (currentHoldings == 5000) {
-            return interaction.update({
-                components: [buildStatusContainer(`❌ You already have ${currentHoldings.toLocaleString()} FernCoins!`)],
-                flags: MessageFlags.IsComponentsV2
-            });
-            }
-            if (currentHoldings > canbuyamount) {
-            return interaction.update({
-                components: [buildStatusContainer(`❌ You can only buy ${canbuyamount.toLocaleString()} FernCoins!`)],
-                flags: MessageFlags.IsComponentsV2
-            });
-        }
 
             await db.stock.set(`${userId}.holdings`, currentHoldings + amount);
 
