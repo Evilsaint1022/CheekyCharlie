@@ -86,7 +86,8 @@ module.exports = {
       // Add Rewards to the Bump User
       const newKey = message.interaction?.user?.id || message.mentions.users.first()?.id || message.author.id;
 
-      let rewardAmount = 200; // Set your desired reward amount here
+      // Set your desired reward amount here
+      let rewardAmount = 1000;
 
       // Fetch member
       const member = await message.guild.members.fetch(newKey);
