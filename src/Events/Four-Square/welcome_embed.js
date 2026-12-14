@@ -45,7 +45,7 @@ module.exports = {
     // Create the embed message
     const welcomeEmbed = new EmbedBuilder()
       .setDescription(
-        `# **__Welcome <@${member.id}> to Four-Square__**\n` +
+        `**🌿 __Welcome <@${member.id}> to Four-Square__ 🌿**\n` +
         `**__Check Out:__**\n` +
         `**🌿・<#1500763626422796288>**\n` +
         `**🌿・<#1500763684375629894>**\n` +

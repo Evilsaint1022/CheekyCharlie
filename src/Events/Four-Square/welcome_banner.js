@@ -74,7 +74,7 @@ module.exports = {
       
       // Send the customized welcome message with the image attachment
       await channel.send({
-        content: `# **🌿 __Kia ora <@${member.id}>, Welcome to the New Zealand family!__ 🌿**\n` +
+        content: `**🌿 __Kia ora <@${member.id}>, Welcome to the New Zealand family!__ 🌿**\n` +
                  `_Welcome to the Four-Square Discord Server._\n` +
                  `## **__Getting Started__**\n` +
                  `**• Verify in <#1500763684375629894>**\n` +
