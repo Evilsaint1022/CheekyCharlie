@@ -73,7 +73,6 @@ const db = {
     workers: new DotDB("./src/Utilities/Storage/Economy/Jobs/workers.json"),
     stock: new DotDB("./src/Utilities/Storage/Economy/Stock/stock.json"),
     bankInterest: new DotDB("./src/Utilities/Storage/Bank-Interest/bankinterest.json"),
-    halloween: new DotDB("./src/Utilities/Storage/Settings/Themes/Halloween/halloween.json"),
     youtubesent: new DotDB("./src/Utilities/Storage/Settings/Youtube/youtubesent.json"),
     loans: new DotDB("./src/Utilities/Storage/Economy/Loans/loans.json"),
     afk_status: new DotDB("./src/Utilities/Storage/Settings/AFKStatus/afk_status.json")

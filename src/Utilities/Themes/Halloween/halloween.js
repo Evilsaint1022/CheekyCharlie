@@ -2,33 +2,9 @@
 // Halloween theme for everything the bot sends (installed globally on discord.js): embeds get spooky colours and their 🌿 become 🎃 in embeds, buttons and dropdowns (except currency). Modes: "auto" (Oct 1st - Oct 31st, NZ time), "on" (forced) and "off" (forced).
 // Command logic and formats are untouched, only colours / 🌿 emojis are changed.
 
-const db = require('../../../Handlers/database');
-
 const COLOR = 0xFF7518; // pumpkin orange
 const PUMPKIN = '🎃';
 const FERN = '🌿';
-const MODES = ['auto', 'on', 'off'];
-
-function isOctober() {
-    const month = new Intl.DateTimeFormat('en-NZ', { timeZone: 'Pacific/Auckland', month: 'numeric' }).format(new Date());
-    return Number(month) === 10;
-}
-
-async function getMode() {
-    const mode = await db.halloween.get('mode');
-    return MODES.includes(mode) ? mode : 'auto';
-}
-
-async function setMode(mode) {
-    await db.halloween.set('mode', mode);
-}
-
-async function isActive() {
-    const mode = await getMode();
-    if (mode === 'on') return true;
-    if (mode === 'off') return false;
-    return isOctober();
-}
 
 // Theming helpers ------------------------------------------------------------------------------------------------------------------
 
@@ -117,7 +93,7 @@ function wrap(target, method) {
     target[method] = async function (options, ...rest) {
         let themed = options;
         try {
-            if (await isActive()) themed = themeOptions(options);
+            themed = themeOptions(options);
         } catch (err) {
             console.error('[Halloween] Failed to theme response:', err);
         }
@@ -155,4 +131,4 @@ function install() {
 function themeInteraction() {}
 function themeMessage() {}
 
-module.exports = { install, isActive, getMode, setMode, isOctober, themeInteraction, themeMessage, themeOptions, keepOriginalColor, MODES };
+module.exports = { install, themeInteraction, themeMessage, themeOptions, keepOriginalColor, };
