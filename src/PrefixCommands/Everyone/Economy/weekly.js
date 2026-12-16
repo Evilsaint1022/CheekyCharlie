@@ -54,7 +54,7 @@ module.exports = {
         const top = `**🌿 \`${username}'s Weekly!\` 🌿**`;
         const middle = `· · - ┈┈━━━━━━ ˚ . 🌿 . ˚ ━━━━━━┈┈ - · ·`;
         const bar = `**─────────────────────────────────**`;
-        const bottom = `🌿・Come back next week for more!`;
+        const bottom = `🌿 Come back next week for more! 🌿`;
 
         const newKey = `${userId}`;
         // ------------------------------------------------------

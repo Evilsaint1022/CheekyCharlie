@@ -49,7 +49,7 @@ module.exports = {
         const top = `**🌿 __${author.username}'s Withdrawal!__  🌿**`;
         const middle = `· · - ┈┈━━━━━━ ˚ . 🌿 . ˚ ━━━━━━┈┈ - · ·`;
         const bar = `**─────────────────────────────────**`;
-        const bottom = `🌿・Thanks for using Bank-NZ`;
+        const bottom = `🌿 Thanks for using Bank-NZ 🌿`;
 
         const space = 'ㅤ';
 
@@ -202,7 +202,7 @@ module.exports = {
                 `${bar}`
             )
             .setColor(0x207e37)
-            .setFooter({ text: `🌿 Bank of New Zealand` })
+            .setFooter({ text: `🌿 Bank of New Zealand 🌿` })
           .setThumbnail(guild.iconURL());
 
          await channel.send({embeds: [embedlog]}).catch(console.error);
@@ -297,7 +297,7 @@ module.exports = {
                 `${bar}`
             )
             .setColor(0x207e37)
-            .setFooter({ text: `🌿 Bank of New Zealand` })
+            .setFooter({ text: `🌿 Bank of New Zealand 🌿` })
           .setThumbnail(guild.iconURL());
 
          await channel.send({embeds: [embedlog]}).catch(console.error);

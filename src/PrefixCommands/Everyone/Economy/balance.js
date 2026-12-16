@@ -57,7 +57,7 @@ module.exports = {
 
         const top = `***🌿 \`${targetUser.username}'s Balance\` 🌿***`;
         const middle = `· · - ┈┈━━━━━━ ˚ . 🌿 . ˚ ━━━━━━┈┈ - · ·`;
-        const bottom = `ㅤ 🌿 Thanks For Using Bank-NZ 🌿`;
+        const bottom = `🌿 Thanks For Using Bank-NZ 🌿`;
 
         // ------------------------------------------------------
         // 1️⃣ MIGRATION — move username-based keys → ID-only keys

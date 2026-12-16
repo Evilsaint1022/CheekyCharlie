@@ -95,7 +95,7 @@ module.exports = {
 
     const top = `***🌿 \`Robbery Successful\` 🌿***`;
     const middle = `· · - ┈┈━━━━━━ ˚ . 🌿 . ˚ ━━━━━━┈┈ - · ·`;
-    const bottom = `🌿・You better hope no one robs you!`;
+    const bottom = `🌿 You better hope no one robs you! 🌿`;
 
     const space = 'ㅤ';
 
