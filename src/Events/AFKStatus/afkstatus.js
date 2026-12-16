@@ -26,9 +26,17 @@ module.exports = {
             console.log(`[🌿] [AFK_STATUS] [${new Date().toLocaleDateString("en-NZ", {timeZone: 'Pacific/Auckland'})}] [${new Date().toLocaleTimeString("en-NZ", { timeZone: "Pacific/Auckland" })}] ${guildName} ${guildId} ${AuthorName}'s AFK Status Has Been Removed!`);
 
             // NOTIFY AUTHOR
-            await message.reply('Welcome back! Your AFK status has been removed.');
-        }
+            const reply = await message.reply('Welcome back! Your AFK status has been removed.');
 
+            setTimeout(async () => {
+                try {
+                    if (reply.deletable) await reply.delete();
+                } catch (err) {
+                    if (err.code === 10008) return;
+                    console.error('Error deleting pick message:', err);
+                }
+            }, 5000);
+        }
         // Get mentioned users
         const mentionedUsers = message.mentions.users;
 
@@ -44,9 +52,18 @@ module.exports = {
             if (!AFKSTATUS) continue;
 
             // Reply with AFK status
-            await message.reply(
+            const reply = await message.reply(
                 `**${user.tag}** is currently AFK: ${AFKSTATUS}`
             );
+
+            setTimeout(async () => {
+                try {
+                    if (reply.deletable) await reply.delete();
+                } catch (err) {
+                    if (err.code === 10008) return;
+                    console.error('Error deleting pick message:', err);
+                }
+            }, 5000);
         }
     }
 };

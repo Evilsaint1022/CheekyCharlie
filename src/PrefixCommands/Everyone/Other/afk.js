@@ -40,9 +40,20 @@ module.exports = {
             }
         };
 
-        await message.reply(`_You have set your afk status to ${messageContent}_`)
+        const reply = await message.reply(`_You have set your afk status to ${messageContent}_`)
 
         console.log(`[🌿] [AFK] [${new Date().toLocaleDateString("en-NZ", {timeZone: 'Pacific/Auckland'})}] [${new Date().toLocaleTimeString("en-NZ", { timeZone: "Pacific/Auckland" })}] ${guildName} ${guildId} ${message.author.tag} used the afk command. AFK STATUS: ${messageContent}`);
 
-    }
+
+            setTimeout(async () => {
+                try {
+                    if (reply.deletable) await reply.delete();
+                    if (message.deletable) await message.delete();
+                } catch (err) {
+                    if (err.code === 10008) return;
+                    console.error('Error deleting pick message:', err);
+                }
+            }, 5000);
+                return;
+            }
 };
