@@ -1,5 +1,5 @@
-// Halloween.js ---------------------------------------------------------------------------------------------------------------------
-// Halloween theme for everything the bot sends (installed globally on discord.js): embeds get spooky colours and their 🌿 become 🎃 in embeds, buttons and dropdowns (except currency). Modes: "auto" (Oct 1st - Oct 31st, NZ time), "on" (forced) and "off" (forced).
+// Christmas.js ---------------------------------------------------------------------------------------------------------------------
+// Christmas theme for everything the bot sends (installed globally on discord.js): embeds get spooky colours and their 🌿 become 🎄 in embeds, buttons and dropdowns (except currency). Modes: "auto" (Oct 1st - Oct 31st, NZ time), "on" (forced) and "off" (forced).
 // Command logic and formats are untouched, only colours / 🌿 emojis are changed.
 
 const COLOR = 0xFF0000; // Christmas Red
@@ -8,7 +8,7 @@ const FERN = '🌿';
 
 // Theming helpers ------------------------------------------------------------------------------------------------------------------
 
-// 🌿 is swapped for 🎃 unless it's acting as currency: directly followed by a number that isn't followed by a word
+// 🌿 is swapped for 🎄 unless it's acting as currency: directly followed by a number that isn't followed by a word
 // ("🌿 1,000", "🌿`50`", "🌿**10**" are kept, "🌿 5 minutes", "🌿 Item" and "1 🌿**Item**" are swapped)
 function swap(text) {
     if (typeof text !== 'string' || !text.includes(FERN)) return text;
