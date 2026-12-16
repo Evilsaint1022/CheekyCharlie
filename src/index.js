@@ -30,6 +30,7 @@ if (!TOKEN) {
 
 // Themes -------------------------------------------------------------------------------------------------------------------------
 const halloween = require('./Utilities/Themes/Halloween/halloween');
+const christmas = require('./Utilities/Themes/Christmas/christmas');
 // ----------------------------------------------------------------------------------------------------------------------------------
 
 // Database -------------------------------------------------------------------------------------------------------------------------
@@ -110,6 +111,10 @@ let status = normalstatus;
 if (date == "10") {
   halloween.install(); // 🎃 Themes everything the bot sends (auto Oct 1-31)
   status = halloweenstatus;
+}
+
+if (date == "12") {
+  christmas.install(); // 🎄 Themes everything the bot sends (auto Dec 1-31)
 }
 
 // Combine all enabled statuses
