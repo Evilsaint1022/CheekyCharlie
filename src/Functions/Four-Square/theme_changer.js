@@ -2,6 +2,7 @@ const path = require('path');
 const cron = require('node-cron');
 
 const db = require("../../Handlers/database");
+
 // -----------------------------------------------------------------------------------------------------
 // Testing Code Section:
 // const GuildId = "1502175645801906216";
@@ -17,20 +18,23 @@ let scheduledTask = null;
 
 // -----------------------------------------------------------------------------------------------------
 // CheekyCharlie Icons Fetch
-const DefaultBotIcon = path.join(__dirname, `../../Utilities/CheekyCharlie/Icons/cheekycharlie.png`)
-const HalloweenBotIcon = path.join (__dirname, `../../Utilities/CheekyCharlie/Icons/cheekycharlie_halloween.png`)
+const DefaultBotIcon = path.join(__dirname, `../../Utilities/CheekyCharlie/Icons/cheekycharlie.png`);
+const HalloweenBotIcon = path.join (__dirname, `../../Utilities/CheekyCharlie/Icons/cheekycharlie_halloween.png`);
+const ChristmasBotIcon = path.join(__dirname, `../../Utilities/CheekyCharlie/Icons/cheekycharlie_christmas.png`);
 // -----------------------------------------------------------------------------------------------------
 
 // -----------------------------------------------------------------------------------------------------
 // CheekyCharlie Banner Fetch
-const DefaultBotBanner = path.join(__dirname, `../../Utilities/CheekyCharlie/Banners/defaultbanner.png`)
-const HalloweenBotBanner = path.join(__dirname, `../../Utilities/CheekyCharlie/Banners/halloweenbanner.png`)
+const DefaultBotBanner = path.join(__dirname, `../../Utilities/CheekyCharlie/Banners/defaultbanner.png`);
+const HalloweenBotBanner = path.join(__dirname, `../../Utilities/CheekyCharlie/Banners/halloweenbanner.png`);
+const ChristmasBotBanner = path.join(__dirname, `../../Utilities/CheekyCharlie/Banners/christmasbanner.png`);
 // -----------------------------------------------------------------------------------------------------
 
 // -----------------------------------------------------------------------------------------------------
-// Support Server Icons Fetch
-const DefaultIcon = path.join(__dirname, `../../Utilities/Four-Square/Icons/foursquare_icon.png`)
-const HalloweenIcon = path.join(__dirname,'../../Utilities/Four-Square/Icons/foursquare_halloween_icon.png');
+// Four-Square Server Icons Fetch
+const DefaultIcon = path.join(__dirname, `../../Utilities/Four-Square/Icons/foursquare_icon.png`);
+const HalloweenIcon = path.join(__dirname,`../../Utilities/Four-Square/Icons/foursquare_halloween_icon.png`);
+const ChristmasIcon = path.join(__dirname, `../../Utilities/Four-Square/Icons/foursquare_christmas_icon.png`);
 // -----------------------------------------------------------------------------------------------------
 
 // -----------------------------------------------------------------------------------------------------
@@ -38,13 +42,14 @@ const HalloweenIcon = path.join(__dirname,'../../Utilities/Four-Square/Icons/fou
 const settings = db.settings.get(`${GuildId}`) || {};
 
 // Initialise DefaultIconUpdated if it doesn't exist
-settings.DefaultIconUpdated ??= false;
+settings.DefaultUpdated ??= false;
 
 // Save settings
 db.settings.set(`${GuildId}`, settings);
 
-let DefaultIconUpdated = settings.DefaultIconUpdated || false;
+let DefaultUpdated = settings.DefaultUpdated || false;
 let HalloweenUpdated = settings.HalloweenUpdated || false;
+let ChristmasUpdated = settings.ChristmasUpdated || false;
 
 // ---------------------------------------------------------------------------------------------------------
 
@@ -69,13 +74,17 @@ async function Theme_Changer(client) {
     // -----------------------------------------------------------------------------------------------------
     // Declared Dates for the Events
     const halloween = await (date == `10`);
+    const christmas = await (date == `12`);
     // -----------------------------------------------------------------------------------------------------
 
     // -----------------------------------------------------------------------------------------------------
-    let events = halloween
+    // Where events will be combined into one for the sake of boolean :3
+    let events = (halloween, christmas);
     // -----------------------------------------------------------------------------------------------------
 
     // -----------------------------------------------------------------------------------------------------
+    // // // // // // // // //  HALLOWEEN SECTION // // // // // // // // // // // // // // // // // // 
+
     // Checks if halloween has already Run.
     if (halloween && HalloweenUpdated == true) {
         console.log(`[✅] [THEME-CHANGER] [${new Date().toLocaleDateString("en-NZ", {timeZone: 'Pacific/Auckland'})}] [${new Date().toLocaleTimeString("en-NZ", { timeZone: "Pacific/Auckland" })}] ${guild.name} ${guild.id} Has already Ran and changes have already been made.`)
@@ -88,12 +97,36 @@ async function Theme_Changer(client) {
         await client.user.setAvatar(HalloweenBotIcon);
         await client.user.setBanner(HalloweenBotBanner);
         await db.settings.set(`${GuildId}.HalloweenUpdated`, true);
-        await db.settings.delete(`${GuildId}.DefaultIconUpdated`, false)
-        console.log(`[✅] [THEME-CHANGER] [${new Date().toLocaleDateString("en-NZ", {timeZone: 'Pacific/Auckland'})}] [${new Date().toLocaleTimeString("en-NZ", { timeZone: "Pacific/Auckland" })}] ${guild.name} ${guild.id} Updated to the Halloween Themed.`);
+        await db.settings.delete(`${GuildId}.DefaultUpdated`)
+        console.log(`[✅] [THEME-CHANGER] [${new Date().toLocaleDateString("en-NZ", {timeZone: 'Pacific/Auckland'})}] [${new Date().toLocaleTimeString("en-NZ", { timeZone: "Pacific/Auckland" })}] ${guild.name} ${guild.id} Updated to the Halloween Theme.`);
         return;
      } catch (error) {
         if (error.code == 50035) { 
         console.log(`[THEME-CHANGER] HALLOWEEN - You are being Rate Limited!`.bold.red) 
+        return;
+        }
+        console.error('[❌] [THEME-CHANGER] Failed to update:', error );
+    }
+    // ------------------------------------------------------------------------------------------------------
+    // // // // // // // // // CHRISTMAS SECTION // // // // // // // // // // // // // // // // // // 
+
+    // Checks if Christmas has already Run.
+    if (christmas && ChristmasUpdated == true) {
+        console.log(`[✅] [THEME-CHANGER] [${new Date().toLocaleDateString("en-NZ", {timeZone: 'Pacific/Auckland'})}] [${new Date().toLocaleTimeString("en-NZ", { timeZone: "Pacific/Auckland" })}] ${guild.name} ${guild.id} Has already Ran and changes have already been made.`)
+        return;
+    }
+
+    if (christmas) try {
+        await guild.setIcon(ChristmasIcon);
+        await client.user.setAvatar(ChristmasBotIcon);
+        await client.user.setBanner(ChristmasBotBanner);
+        await db.settings.set(`${GuildId}.ChristmasUpdated`, true);
+        await db.settings.delete(`${GuildId}.DefaultUpdated`)
+        console.log(`[✅] [THEME-CHANGER] [${new Date().toLocaleDateString("en-NZ", {timeZone: 'Pacific/Auckland'})}] [${new Date().toLocaleTimeString("en-NZ", { timeZone: "Pacific/Auckland" })}] ${guild.name} ${guild.id} Updated to the Christmas Theme.`);
+        return;
+    } catch (error) {
+        if (error.code == 50035) { 
+        console.log(`[THEME-CHANGER] CHRISTMAS - You are being Rate Limited!`.bold.red) 
         return;
         }
         console.error('[❌] [THEME-CHANGER] Failed to update:', error );
@@ -104,18 +137,19 @@ async function Theme_Changer(client) {
     //
     // -----------------------------------------------------------------------------------------------------
     // Checks if DefaulIcon has already Ran.
-    if (!events && DefaultIconUpdated == true) {
+    if (!events && DefaultUpdated == true) {
     console.log(`[✅] [THEME-CHANGER] [${new Date().toLocaleDateString("en-NZ", {timeZone: 'Pacific/Auckland'})}] [${new Date().toLocaleTimeString("en-NZ", { timeZone: "Pacific/Auckland" })}] ${guild.name} ${guild.id} Has already Ran and changes have already been made.`)
     return;
     }
 
     // Else the Default Icon Gets Set.
-    if (!events && DefaultIconUpdated == false ) try {
+    if (!events && DefaultUpdated == false ) try {
         await guild.setIcon(DefaultIcon);
         await client.user.setAvatar(DefaultBotIcon);
         await client.user.setBanner(DefaultBotBanner);
-        await db.settings.delete(`${GuildId}.HalloweenUpdated`, false);
-        await db.settings.set(`${GuildId}.DefaultIconUpdated`, true);
+        await db.settings.delete(`${GuildId}.HalloweenUpdated`);
+        await db.settings.delete(`${GuildId}.ChristmasUpdated`);
+        await db.settings.set(`${GuildId}.DefaultUpdated`, true);
         console.log(`[✅] [THEME-CHANGER] [${new Date().toLocaleDateString("en-NZ", {timeZone: 'Pacific/Auckland'})}] [${new Date().toLocaleTimeString("en-NZ", { timeZone: "Pacific/Auckland" })}] ${guild.name} ${guild.id} Updated to the Default Theme.`);
         return;
      } catch (error) {
