@@ -11,6 +11,25 @@ const { EmbedBuilder, ActionRowBuilder, ButtonBuilder, ButtonStyle } = require('
 // Daily Bank Interest Pacific/Auckland Correct Timer --> (DO NOT REMOVE!)
 const time = '0 12 * * *'; // every day at 12:00 PM
 
+function formatAmount(amount) {
+  if (amount >= 1_000_000_000) {
+    return (Math.floor(amount / 100_000_000) / 10)
+      .toString().replace(/\.0$/, '') + 'b';
+  }
+
+  if (amount >= 1_000_000) {
+    return (Math.floor(amount / 100_000) / 10)
+      .toString().replace(/\.0$/, '') + 'm';
+  }
+
+  if (amount >= 1_000) {
+    return (Math.floor(amount / 100) / 10)
+      .toString().replace(/\.0$/, '') + 'k';
+  }
+
+  return amount.toString();
+}
+
 async function runDailyBankInterest(client) {
     if (!client) {
         console.warn("[Bank Interest] Client not defined. Skipping run.");
@@ -61,7 +80,7 @@ async function runDailyBankInterest(client) {
     const top =    `· · - ┈┈━━━━━━ ˚ . 🌿 . ˚ ━━━━━━┈┈ - · ·\n\n`;
     const bottom = `\n· · - ┈┈━━━━━━ ˚ . 🌿 . ˚ ━━━━━━┈┈ - · ·`;
     const splitter = `***─────────────────────────────────***`;
-    const footer = `🌿・Thanks for using Bank-NZ`;
+    const footer = `🌿 Bank of New Zealand 🌿`;
 
     const blank = "\u2800";
 
@@ -112,7 +131,7 @@ async function runDailyBankInterest(client) {
         }
 
         if (!channel) {
-            console.log(`[💰] [Bank Interest] [${guild.name}] Applied interest to ${interestResults.length} user(s) (No Bank-Interest Channel Configured).`);
+            // console.log(`[💰] [Bank Interest] [${guild.name}] Applied interest to ${interestResults.length} user(s) (No Bank-Interest Channel Configured).`);
             continue;
         }
         const nztimestamp = `\n***__Bank-Interest TimeStamp:__***\n***[\`${new Date().toLocaleDateString("en-NZ", {timeZone: 'Pacific/Auckland'})} - ${new Date().toLocaleTimeString("en-NZ", { timeZone: "Pacific/Auckland" })}\`]***\n${splitter}`
@@ -121,13 +140,17 @@ async function runDailyBankInterest(client) {
 
         for (const { userId, username, amount, interest, newBalance } of interestResults) {
 
+            const formattedamount = formatAmount(amount);
+            const formattedinterest = formatAmount(interest);
+            const formattednewbalance = formatAmount(newBalance);
+
             const userBlock =
-                `***__${username}:__***\n_${custom || ferns}\`${amount.toLocaleString()}\`${blank}**+\`${interest.toLocaleString()}\`**${blank}${custom || ferns}\`${newBalance.toLocaleString()}\`_\n`;
+                `***__${username}:__***\n_${custom || ferns}\`${formattedamount}\`${blank}**+\`${formattedinterest}\`**${blank}${custom || ferns}\`${formattednewbalance}\`_\n`;
 
             // Bank Interest DB Save
-            db.bankInterest.set(`${userId}.amount`, amount.toLocaleString())
-            db.bankInterest.set(`${userId}.interest`, interest.toLocaleString())
-            db.bankInterest.set(`${userId}.new_balance`, newBalance.toLocaleString())
+            db.bankInterest.set(`${userId}.amount`, formattedamount);
+            db.bankInterest.set(`${userId}.interest`, formattedinterest);
+            db.bankInterest.set(`${userId}.new_balance`, formattednewbalance);
             
             if (!currentDescription) currentDescription = splitter + "";
 
@@ -139,7 +162,7 @@ async function runDailyBankInterest(client) {
                 currentDescription += userBlock;
             }
 
-            console.log(`[💰] [Bank Interest] ${username} ${userId}: ${amount.toLocaleString()}, +${interest.toLocaleString()}, ${newBalance.toLocaleString()}`);
+            console.log(`[💰] [Bank Interest] ${username} ${userId}: ${formattedamount}, +${formattedinterest}, ${formattednewbalance}`);
         }
 
         if (currentDescription) {
@@ -167,10 +190,9 @@ async function runDailyBankInterest(client) {
             ];
         }
 
-        const message = channel.messages.cache.get(existingMessage)
-            || await channel.messages.fetch(existingMessage).catch(() => null);
+        const message = await channel.messages.cache.get(existingMessage) || await channel.messages.fetch(existingMessage).catch(() => null);
 
-        if (message) {
+        if (existingMessage) {
 
             for (let i = 0; i < embedsToSend.length; i++) {
                 const embed = new EmbedBuilder()
@@ -178,7 +200,7 @@ async function runDailyBankInterest(client) {
                     .setTitle(i === 0 ? `***╭───── 💰 \`Daily Bank Interest\` ─────╮***` : null)
                     .setDescription(embedsToSend[i])
                     .setThumbnail(guild.iconURL())
-                    .setFooter({ text: `🌿 Bank of New Zealand` })
+                    .setFooter({ text: footer })
 
                 await message.edit({
                     embeds: [embed],
@@ -189,10 +211,7 @@ async function runDailyBankInterest(client) {
             
         } else {
 
-        const message = channel.messages.cache.get(existingMessage)
-            || await channel.messages.fetch(existingMessage).catch(() => null);
-
-        if (!message) {  
+        if (!existingMessage) {  
 
         try {
             for (let i = 0; i < embedsToSend.length; i++) {
@@ -201,7 +220,7 @@ async function runDailyBankInterest(client) {
                     .setTitle(i === 0 ? `***╭───── 💰 \`Daily Bank Interest\` ─────╮***` : null)
                     .setDescription(embedsToSend[i])
                     .setThumbnail(guild.iconURL())
-                    .setFooter({ text: `🌿 Bank of New Zealand` })
+                    .setFooter({ text: footer })
 
                 let message = await channel.send({
                     embeds: [embed],
