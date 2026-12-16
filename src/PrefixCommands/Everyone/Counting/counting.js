@@ -60,8 +60,8 @@ module.exports = {
                     `ㅤ⭐**__Highest Record__**\n` +
                     `ㅤ \`${countingData.record}\`\n` +
                     `ㅤ🌿**__Current Number__ ㅤ🌿__Next Number__**\n` +
-                    `ㅤ \`${countingData.current}\`     ㅤ ㅤ ㅤ ㅤㅤ\`${countingData.expected}\`\n` +
-                    `**__Counting Lives:__**\n\`${CountingLives}\`\n` +
+                    `ㅤ \`${countingData.current}\`     ㅤ ㅤ ㅤ ㅤㅤ\`${countingData.expected}\`\n\n` +
+                    `ㅤ **__Counting Lives:__**\nㅤ \`${CountingLives}\`\n` +
                     `${middle}\n`
                 )
                 .setThumbnail(message.guild.iconURL())
