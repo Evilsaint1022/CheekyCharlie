@@ -22,9 +22,9 @@ function swap(text) {
 // Embeds marked here (status messages, stock market) keep their original colour; only their 🌿 emojis are themed.
 // The marker is a symbol stored on the embed data: it survives toJSON() / spreads / EmbedBuilder.from() / theming twice,
 // and JSON.stringify drops it so it's never sent to Discord.
-const KEEP_COLOR = Symbol('ChristmasKeepColor');
+const KEEP_COLOR = Symbol.for('CheekyCharlie.KeepOriginalColor');
 
-function keepOriginalColor(embed) {
+function ChristmaskeepOriginalColor(embed) {
     if (!embed || typeof embed !== 'object') return embed;
     const target = embed.data && typeof embed.toJSON === 'function' ? embed.data : embed;
     target[KEEP_COLOR] = true;
@@ -131,4 +131,4 @@ function install() {
 function themeInteraction() {}
 function themeMessage() {}
 
-module.exports = { install, themeInteraction, themeMessage, themeOptions, keepOriginalColor, };
+module.exports = { install, themeInteraction, themeMessage, themeOptions, ChristmaskeepOriginalColor, };

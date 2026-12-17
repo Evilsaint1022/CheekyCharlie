@@ -5,8 +5,12 @@ const fs = require('fs');
 const path = require('path');
 const fetch = require('node-fetch');
 const { REST, Routes, EmbedBuilder } = require('discord.js');
-const { keepOriginalColor } = require('../Themes/Halloween/halloween');
 const { owner, repo } = require('../../Functions/Github/github-state');
+
+const { HalloweenkeepOriginalColor } = require('../Themes/Halloween/halloween');
+const { ChristmaskeepOriginalColor } = require(`../Themes/Christmas/christmas`);
+
+const KeepOriginalColor = HalloweenkeepOriginalColor || ChristmaskeepOriginalColor;
 
 const STATUS_EMBED_COLOR = 0x2b9348;
 const STATUS_EMBED_COLOR_OFFLINE = 0xc1121f;
@@ -239,7 +243,7 @@ async function buildStatusEmbed(content, options = {}) {
     }
   }
 
-  return keepOriginalColor(embed);
+  return KeepOriginalColor(embed);
 }
 
 async function sendStatusMessage(client, content, options = {}) {

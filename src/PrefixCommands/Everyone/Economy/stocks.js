@@ -1,4 +1,5 @@
-const { keepOriginalColor } = require('../../../Utilities/Themes/Halloween/halloween');
+const { HalloweenkeepOriginalColor } = require('../../../Utilities/Themes/Halloween/halloween');
+const { ChristmaskeepOriginalColor } = require(`../../../Utilities/Themes/Christmas/christmas`);
 const { EmbedBuilder, ActionRowBuilder, ButtonBuilder, ButtonStyle, ComponentType } = require('discord.js');
 const db = require('../../../Handlers/database');
 const emojis = require('../../../Utilities/Stocks/stocks_ui');

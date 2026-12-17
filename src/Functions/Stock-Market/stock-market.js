@@ -1,4 +1,5 @@
-const { keepOriginalColor } = require('../../Utilities/Themes/Halloween/halloween');
+const { HalloweenkeepOriginalColor } = require('../../Utilities/Themes/Halloween/halloween');
+const { ChristmaskeepOriginalColor } = require(`../../Utilities/Themes/Christmas/christmas`);
 const cron = require('node-cron');
 const {
     EmbedBuilder,
@@ -20,13 +21,15 @@ const emojis = require('../../Utilities/Stocks/stocks_ui');
 // @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
 
 // Production settings:
-const CRON_SCHEDULE = '*/15 * * * *'; // Every 15 minutes
+// const CRON_SCHEDULE = '*/15 * * * *'; // Every 15 minutes
 const EVENT_CHANCE = 0.02;
 const HISTORY_MAX = 50;
 const STARTING_PRICE = 3000;
 const PRICE_TARGET = 3000; // mean-reversion anchor — gravity pulls toward this
 
 const splitter = `***───────────────────***`;
+
+const KeepOrignalColor = HalloweenkeepOriginalColor || ChristmaskeepOriginalColor;
 
 let pendingPressureMemory = 0;
 
@@ -555,7 +558,8 @@ async function runStockTick(client) {
                 /*
                  * Main stock-market embed.
                  */
-                const embed = keepOriginalColor(
+
+                const embed = KeepOrignalColor(
                     new EmbedBuilder()
                         .setColor(embedColor)
                         .setDescription(
@@ -627,7 +631,7 @@ async function runStockTick(client) {
                 let eventEmbed = null;
 
                 if (event) {
-                    eventEmbed = keepOriginalColor(
+                    eventEmbed = KeepOrignalColor(
                         new EmbedBuilder()
                             .setColor(eventColor)
                             .setTitle(
