@@ -21,6 +21,7 @@ module.exports = {
 
     // Makes sure it only sends for the Four-Square Server.
     if (!channel) return;
+
     if (member.user.bot) return;
 
     const key = `${member.guild.id}`;
@@ -76,7 +77,7 @@ module.exports = {
       await channel.send({
         content: `**🌿 __Kia ora <@${member.id}>, Welcome to the New Zealand family!__ 🌿**\n` +
                  `_Welcome to the Four-Square Discord Server._\n` +
-                 `## **__Getting Started__**\n` +
+                 `### **__Getting Started__**\n` +
                  `**• Verify in <#1500763684375629894>**\n` +
                  `**• Get some Roles in ⁠<id:customize>**\n` +
                  `**• Chat with Us in ⁠<#1500763511448539307>**\n\n` +
