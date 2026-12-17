@@ -1,6 +1,11 @@
 const { EmbedBuilder } = require('discord.js');
 const db = require('../../../Handlers/database');
 
+const { HalloweenkeepOriginalColor } = require('../../../Utilities/Themes/Halloween/halloween');
+const { ChristmaskeepOriginalColor } = require(`../../../Utilities/Themes/Christmas/christmas`);
+
+const KeepOrignalColor = HalloweenkeepOriginalColor || ChristmaskeepOriginalColor;
+
 function formatAmount(amount) {
   if (amount >= 1_000_000_000) {
     return (Math.floor(amount / 100_000_000) / 10)
@@ -127,13 +132,14 @@ module.exports = {
     ]);
 
     // 🖼 Initial embed
-    const baseEmbed = new EmbedBuilder()
+    const baseEmbed = KeepOrignalColor( 
+      new EmbedBuilder() 
       .setTitle('***🎰 \`Spinning the Slots\`***')
       .setColor(0x207e37)
       .setThumbnail(author.displayAvatarURL())
       .setDescription(`***Placed Bet: ${custom || ferns}\`${bet.toLocaleString()}\` ${customname || fernsname}!***\n\n***\`Slots Spinning...\`***`)
-      .addFields({ name: 'Slots', value: '⬛ | ⬛ | ⬛' });
-
+      .addFields({ name: 'Slots', value: '⬛ | ⬛ | ⬛' })
+    );
     const slotMessage = await message.reply({ embeds: [baseEmbed] });
 
     // 🔄 Spin animation (SAFE)
@@ -142,11 +148,13 @@ module.exports = {
     for (let i = 0; i < maxSpins; i++) {
       const current = spin();
 
-      const spinningEmbed = EmbedBuilder.from(baseEmbed)
+      const spinningEmbed = KeepOrignalColor(
+      EmbedBuilder.from(baseEmbed)
         .spliceFields(0, 1, {
           name: 'Slots',
           value: current.join(' | ')
-        });
+        })
+      );
 
       await slotMessage.edit({ embeds: [spinningEmbed] });
       await sleep(700);
@@ -187,7 +195,8 @@ module.exports = {
     const formattedbalance = formatAmount(balance);
 
     // 🏁 Final result embed
-    const resultEmbed = new EmbedBuilder()
+    const resultEmbed = KeepOrignalColor(
+      new EmbedBuilder()
       .setTitle('***🎰 \`Slots Result\`***')
       .setColor(resultColor)
       .setThumbnail(author.displayAvatarURL())
@@ -195,7 +204,8 @@ module.exports = {
       .addFields(
         { name: 'Final Slot Results', value: final.join(' | ') },
         { name: '💰 __New Balance__', value: `***${custom || ferns}・\`${formattedbalance}\`***` }
-      );
+      )
+    )
 
     await slotMessage.edit({ embeds: [resultEmbed] });
   }
