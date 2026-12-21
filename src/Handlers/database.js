@@ -74,7 +74,8 @@ const db = {
     stock: new DotDB("./src/Utilities/Storage/Economy/Stock/stock.json"),
     bankInterest: new DotDB("./src/Utilities/Storage/Bank-Interest/bankinterest.json"),
     youtubesent: new DotDB("./src/Utilities/Storage/Settings/Youtube/youtubesent.json"),
-    loans: new DotDB("./src/Utilities/Storage/Economy/Loans/loans.json"),
+    loansaccepted: new DotDB("./src/Utilities/Storage/Economy/Loans/loansaccepted.json"),
+    loansrequest: new DotDB("./src/Utilities/Storage/Economy/Loans/loansrequests.json"),
     afk_status: new DotDB("./src/Utilities/Storage/Settings/AFKStatus/afk_status.json")
 
 }
