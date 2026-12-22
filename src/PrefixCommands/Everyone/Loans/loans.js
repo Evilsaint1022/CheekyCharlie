@@ -21,7 +21,7 @@ module.exports = {
 
         // -----------------------------------------------------------------------------------------------------
         // Configuration Settings
-        const { guild } = message;
+        const { guild, author } = message;
         const middle = `· · - ┈┈━━━━━━ ˚ . 🌿 . ˚ ━━━━━━┈┈ - · ·`;
 
         const custom = await db.settings.get(`${guild.id}.currencyicon`)
@@ -65,7 +65,7 @@ module.exports = {
 
         // -----------------------------------------------------------------------------------------------------
         // Pagination Variables
-        const loansPerPage = 15;
+        const loansPerPage = 5;
         let currentPage = 0;
 
         const totalPages = Math.ceil(loans.length / loansPerPage);
@@ -76,25 +76,25 @@ module.exports = {
 
             const start = currentPage * loansPerPage;
             const pageLoans = loans.slice(start, start + loansPerPage);
-            const UserBlock = []
+            const RequestedUserBlock = []
 
             for (const [userId, request] of pageLoans) {
 
                 const amount = request.requestamount;
                 const timestamp = request.timestamp;
+                const status = request.status;
+                const type = request.type;
 
-                let userblock = `\n**Loan Request:** <@${userId}> \n**Amount:** ${custom || ferns}\`${amount.toLocaleString()}\` ${customname || fernsname}\n**Requested:** ${timestamp ? `<t:${Math.floor(timestamp / 1000)}:R>` : "Unknown"}\n`
+                let ruserblock = `\n<@${userId}> \n✦ **Type: \`${type}\`**\n✦ **Status: \`${status}\`**\n✦ **Amount: ${custom || ferns}\`${amount.toLocaleString()}\` ${customname || fernsname}**\n✦ **Timestamp: ${timestamp ? `<t:${Math.floor(timestamp / 1000)}:R>` : "Unknown"}**\n`
 
-                UserBlock.push(userblock);
+                RequestedUserBlock.push(ruserblock);
             }
 
             const embed = new EmbedBuilder()
-                .setTitle(`🌿 \`Current Loan Requests\` 🌿`)
                 .setDescription(
-                    `There are currently **${loans.length}** pending loan requests.\n` + 
-                    `${middle}` +
-                    `${UserBlock}` +
-                    `${middle}`
+                    `**╭─── 🌿 \`The Current Loans\` 🌿 ───╮**\n` +
+                    `${RequestedUserBlock || `There are no Loan Requests`}\n` +
+                    `**╰────────[ \`Page ${currentPage + 1}/${totalPages}\` ]─────────╯**`
                 )
                 .setColor(0x207e37)
                 .setTimestamp()
@@ -110,7 +110,7 @@ module.exports = {
 
         // -----------------------------------------------------------------------------------------------------
         // Build Buttons
-        function buildButtons() {
+        function buildButtons(disabled = false) {
 
             return new ActionRowBuilder().addComponents(
 
@@ -118,24 +118,43 @@ module.exports = {
                     .setCustomId("loans_previous")
                     .setLabel("Back")
                     .setStyle(ButtonStyle.Secondary)
-                    .setDisabled(currentPage === 0),
+                    .setDisabled(disabled || currentPage === 0),
+
+                new ButtonBuilder()
+                    .setCustomId("loans_stop")
+                    .setLabel("Stop")
+                    .setStyle(ButtonStyle.Secondary)
+                    .setDisabled(disabled),
+
                 
                 new ButtonBuilder()
                     .setCustomId("loans_next")
                     .setLabel("Next")
                     .setStyle(ButtonStyle.Secondary)
-                    .setDisabled(currentPage >= totalPages - 1)
+                    .setDisabled(disabled || currentPage >= totalPages - 1)
 
             );
         }
 
         // -----------------------------------------------------------------------------------------------------
         // Send Message
-        const reply = await message.reply({
-            embeds: [buildEmbed()],
-            components: [buildButtons()]
-        });
+        if (totalPages == 1) {
 
+        collector.on('stopped')
+
+        reply = await message.reply({
+            embeds: [buildEmbed()],
+            components: [buildButtons(true)]
+        });
+        return;
+
+        }  else {
+            
+        reply = await message.reply({
+            embeds: [buildEmbed()],
+            components: [buildButtons(true)]
+            });
+        }
         // -----------------------------------------------------------------------------------------------------
         // Button Collector
         const collector = reply.createMessageComponentCollector({
@@ -160,7 +179,16 @@ module.exports = {
             }
 
             // -----------------------------------------------------------------------------------------------------
-            // BLANK FOR NOW!!!!
+            // Stop button
+            if (interaction.customId === "loans_stop") {
+
+                collector.stop('stopped');
+
+                await interaction.update({
+                embeds: [buildEmbed()],
+                components: [buildButtons(true)]
+            })
+            }
             // -----------------------------------------------------------------------------------------------------
             // Next Page
             if (interaction.customId === "loans_next") {
@@ -180,27 +208,17 @@ module.exports = {
         // Disable Buttons When Collector Ends
         collector.on("end", async () => {
 
-            const disabledButtons = new ActionRowBuilder().addComponents(
-                new ButtonBuilder()
-                    .setCustomId("loans_previous")
-                    .setEmoji("◀️")
-                    .setStyle(ButtonStyle.Secondary)
-                    .setDisabled(true),
-
-                new ButtonBuilder()
-                    .setCustomId("loans_next")
-                    .setEmoji("▶️")
-                    .setStyle(ButtonStyle.Secondary)
-                    .setDisabled(true)
-            );
-
             await reply.edit({
-                components: [disabledButtons]
+                components: [buildButtons(true)]
             }).catch(() => {});
 
         });
 
-        console.log("Loans Command Works!");
+        console.log(
+            `[🌿] [LOANS] [${new Date().toLocaleDateString("en-NZ", {timeZone: 'Pacific/Auckland'})}] ` +
+            `[${new Date().toLocaleTimeString("en-NZ", { timeZone: "Pacific/Auckland" })}] ` +
+            `${guild.name} ${guild.id} ${author.username} used the loans command.`
+        );
 
     }
 };

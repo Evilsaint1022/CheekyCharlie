@@ -78,6 +78,8 @@ module.exports = {
     // Request Info:
     loanrequest.requestamount = amount
     loanrequest.timestamp = Date.now()
+    loanrequest.type = "Requested"
+    loanrequest.status = "Pending"
     
     // Save Request
     await db.loansrequest.set(author.id, loanrequest);
