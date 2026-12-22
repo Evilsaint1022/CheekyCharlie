@@ -28,14 +28,21 @@ module.exports = {
         // console.log("[Loans] Retrieved database keys:", userIds);
 
         const loans = [];
+        const processedUsers = new Set();
 
-        for (const userId of userIds) {
+        for (const key of userIds) {
 
-            const request = await db.loansrequest.get(`${userId}`) || {};
+            // Extract the Discord UserId from the database key
+            const userId = String(key).match(/\d{17,20}/)?.[0];
 
-            // console.log(`[Loans] Checking user ${userId}:`, request);
+            if (!userId || processedUsers.has(userId)) continue;
+
+            const request = await db.loansrequest.get(`${userId}`);
 
             if (!request) continue;
+
+            // Ensure one entry per UserId
+            processedUsers.add(userId);
 
             loans.push([userId, request]);
 
@@ -47,7 +54,7 @@ module.exports = {
 
         // -----------------------------------------------------------------------------------------------------
         // Pagination Variables
-        const loansPerPage = 5;
+        const loansPerPage = 15;
         let currentPage = 0;
 
         const totalPages = Math.ceil(loans.length / loansPerPage);
@@ -60,12 +67,13 @@ module.exports = {
             const pageLoans = loans.slice(start, start + loansPerPage);
 
             const embed = new EmbedBuilder()
-                .setTitle("Current Loan Requests")
+                .setTitle(`🌿 \`Current Loan Requests\` 🌿`)
                 .setDescription(
-                    `There are currently **${loans.length}** pending loan requests.\n` +
-                    `Page **${currentPage + 1}/${totalPages}**`
+                    `There are currently **${loans.length}** pending loan requests.\n`
                 )
-                .setColor(0x207e37);
+                .setColor(0x207e37)
+                .setTimestamp()
+                .setThumbnail(message.guild.iconURL())
 
             for (const [userId, request] of pageLoans) {
 
@@ -73,7 +81,7 @@ module.exports = {
                 const timestamp = request.timestamp;
 
                 embed.addFields({
-                    name: `Loan Request - <@${userId}>\n`,
+                    name: `Loan Request - <@${userId}> \n`,
                     value:
                         `**Amount:** ${amount} FernCoins\n` +
                         `**Requested:** ${timestamp
@@ -84,7 +92,8 @@ module.exports = {
             }
 
             embed.setFooter({
-                text: `Showing ${currentPage * loansPerPage + 1}-${Math.min((currentPage + 1) * loansPerPage, loans.length)} of ${loans.length} requests`
+                text: `Page ${currentPage + 1}/${totalPages}`,
+                iconURL: message.client.user.displayAvatarURL()
             });
 
             return embed;
@@ -98,13 +107,13 @@ module.exports = {
 
                 new ButtonBuilder()
                     .setCustomId("loans_previous")
-                    .setEmoji("◀️")
+                    .setLabel("Back")
                     .setStyle(ButtonStyle.Secondary)
                     .setDisabled(currentPage === 0),
-
+                
                 new ButtonBuilder()
                     .setCustomId("loans_next")
-                    .setEmoji("▶️")
+                    .setLabel("Next")
                     .setStyle(ButtonStyle.Secondary)
                     .setDisabled(currentPage >= totalPages - 1)
 
@@ -141,6 +150,8 @@ module.exports = {
                 currentPage--;
             }
 
+            // -----------------------------------------------------------------------------------------------------
+            // BLANK FOR NOW!!!!
             // -----------------------------------------------------------------------------------------------------
             // Next Page
             if (interaction.customId === "loans_next") {
