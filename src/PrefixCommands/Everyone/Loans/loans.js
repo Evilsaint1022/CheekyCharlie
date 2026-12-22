@@ -20,6 +20,17 @@ module.exports = {
         }
 
         // -----------------------------------------------------------------------------------------------------
+        // Configuration Settings
+        const { guild } = message;
+        const middle = `· · - ┈┈━━━━━━ ˚ . 🌿 . ˚ ━━━━━━┈┈ - · ·`;
+
+        const custom = await db.settings.get(`${guild.id}.currencyicon`)
+        let ferns = await db.default.get("Default.ferns");
+
+        const customname = await db.settings.get(`${guild.id}.currencyname`)
+        const fernsname = await db.default.get("Default.name");
+
+        // -----------------------------------------------------------------------------------------------------
         // Retrieve Loan Requests
         // console.log("[Loans] Retrieving loan requests...");
 
@@ -65,31 +76,29 @@ module.exports = {
 
             const start = currentPage * loansPerPage;
             const pageLoans = loans.slice(start, start + loansPerPage);
-
-            const embed = new EmbedBuilder()
-                .setTitle(`🌿 \`Current Loan Requests\` 🌿`)
-                .setDescription(
-                    `There are currently **${loans.length}** pending loan requests.\n`
-                )
-                .setColor(0x207e37)
-                .setTimestamp()
-                .setThumbnail(message.guild.iconURL())
+            const UserBlock = []
 
             for (const [userId, request] of pageLoans) {
 
                 const amount = request.requestamount;
                 const timestamp = request.timestamp;
 
-                embed.addFields({
-                    name: `Loan Request - <@${userId}> \n`,
-                    value:
-                        `**Amount:** ${amount} FernCoins\n` +
-                        `**Requested:** ${timestamp
-                            ? `<t:${Math.floor(timestamp / 1000)}:R>`
-                            : "Unknown"}`
-                });
+                let userblock = `\n**Loan Request:** <@${userId}> \n**Amount:** ${custom || ferns}\`${amount.toLocaleString()}\` ${customname || fernsname}\n**Requested:** ${timestamp ? `<t:${Math.floor(timestamp / 1000)}:R>` : "Unknown"}\n`
 
+                UserBlock.push(userblock);
             }
+
+            const embed = new EmbedBuilder()
+                .setTitle(`🌿 \`Current Loan Requests\` 🌿`)
+                .setDescription(
+                    `There are currently **${loans.length}** pending loan requests.\n` + 
+                    `${middle}` +
+                    `${UserBlock}` +
+                    `${middle}`
+                )
+                .setColor(0x207e37)
+                .setTimestamp()
+                .setThumbnail(message.guild.iconURL())
 
             embed.setFooter({
                 text: `Page ${currentPage + 1}/${totalPages}`,
