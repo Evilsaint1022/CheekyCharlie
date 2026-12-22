@@ -138,23 +138,11 @@ module.exports = {
 
         // -----------------------------------------------------------------------------------------------------
         // Send Message
-        if (totalPages == 1) {
-
-        collector.on('stopped')
-
-        reply = await message.reply({
+        const reply = await message.reply({
             embeds: [buildEmbed()],
-            components: [buildButtons(true)]
+            components: [buildButtons()]
         });
-        return;
 
-        }  else {
-            
-        reply = await message.reply({
-            embeds: [buildEmbed()],
-            components: [buildButtons(true)]
-            });
-        }
         // -----------------------------------------------------------------------------------------------------
         // Button Collector
         const collector = reply.createMessageComponentCollector({
@@ -179,6 +167,11 @@ module.exports = {
             }
 
             // -----------------------------------------------------------------------------------------------------
+            // Next Page
+            if (interaction.customId === "loans_next") {
+                currentPage++;
+            }
+            // -----------------------------------------------------------------------------------------------------
             // Stop button
             if (interaction.customId === "loans_stop") {
 
@@ -188,20 +181,16 @@ module.exports = {
                 embeds: [buildEmbed()],
                 components: [buildButtons(true)]
             })
-            }
-            // -----------------------------------------------------------------------------------------------------
-            // Next Page
-            if (interaction.customId === "loans_next") {
-                currentPage++;
-            }
+
+            } else {
 
             // -----------------------------------------------------------------------------------------------------
             // Update Embed
             await interaction.update({
                 embeds: [buildEmbed()],
                 components: [buildButtons()]
-            });
-
+            })};
+            
         });
 
         // -----------------------------------------------------------------------------------------------------
