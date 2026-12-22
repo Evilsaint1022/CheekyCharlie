@@ -1,32 +1,6 @@
 
-const {
-    EmbedBuilder,
-    ActionRowBuilder,
-    ButtonBuilder,
-    ButtonStyle,
-    ComponentType
-} = require('discord.js');
+const { EmbedBuilder, ActionRowBuilder, ButtonBuilder, ButtonStyle, ComponentType } = require('discord.js');
 const db = require("../../../Handlers/database");
-// -----------------------------------------------------------------------------------------------------
-// Format large numbers
-function formatAmount(amount) {
-  if (amount >= 1_000_000_000) {
-    return (Math.floor(amount / 100_000_000) / 10)
-      .toString().replace(/\.0$/, '') + 'b';
-  }
-
-  if (amount >= 1_000_000) {
-    return (Math.floor(amount / 100_000) / 10)
-      .toString().replace(/\.0$/, '') + 'm';
-  }
-
-  if (amount >= 1_000) {
-    return (Math.floor(amount / 100) / 10)
-      .toString().replace(/\.0$/, '') + 'k';
-  }
-
-  return amount.toString();
-}
 
 // -----------------------------------------------------------------------------------------------------
 
@@ -47,13 +21,19 @@ module.exports = {
 
         // -----------------------------------------------------------------------------------------------------
         // Retrieve Loan Requests
+        // console.log("[Loans] Retrieving loan requests...");
+
         const userIds = await db.loansrequest.keys();
+
+        // console.log("[Loans] Retrieved database keys:", userIds);
 
         const loans = [];
 
         for (const userId of userIds) {
 
-            const request = await db.loansrequest.get(userId) || {};
+            const request = await db.loansrequest.get(`${userId}`) || {};
+
+            // console.log(`[Loans] Checking user ${userId}:`, request);
 
             if (!request) continue;
 
@@ -61,9 +41,9 @@ module.exports = {
 
         }
 
-        // Dev Testing Console Logs
-        // console.log(`[Loans] Loan Database contents ${loans}`);
-        // console.log(`[Loans] Retrieved ${loans.length} loan requests.`);
+        // Dev Console Logs
+        // console.log(`[Loans] Successfully loaded ${loans.length} loan requests.`);
+        // console.log("[Loans] Final loan array:", loans);
 
         // -----------------------------------------------------------------------------------------------------
         // Pagination Variables
@@ -93,9 +73,9 @@ module.exports = {
                 const timestamp = request.timestamp;
 
                 embed.addFields({
-                    name: `Loan Request - <@${userId}>`,
+                    name: `Loan Request - <@${userId}>\n`,
                     value:
-                        `**Amount:** ${formatAmount(amount)} FernCoins\n` +
+                        `**Amount:** ${amount} FernCoins\n` +
                         `**Requested:** ${timestamp
                             ? `<t:${Math.floor(timestamp / 1000)}:R>`
                             : "Unknown"}`
