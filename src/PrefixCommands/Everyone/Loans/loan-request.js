@@ -71,7 +71,7 @@ module.exports = {
     const loanrequest = await db.loansrequest.get(`${author.id}`) || {};
 
     // Check Existing Request
-    if (loanrequest.timestamp || loanrequest.requestamount) {
+    if (loanrequest.timestamp || loanrequest.amount) {
       message.reply(`You have already made a loan request!`)
       return;
     };

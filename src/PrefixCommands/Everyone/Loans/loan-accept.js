@@ -84,10 +84,10 @@ module.exports = {
         loanaccepted.status = "Accepted"
         loanaccepted.claimer = `${author.id}`
 
-        await db.loansaccepted.set(`${user.id}`, loanaccepted)
+        await db.loansaccepted.set(user.id, loanaccepted)
 
         // Delete old entries for the user who got accepted:
-        delete db.loansrequest.set(`${user.id}`) || {};
+        delete db.loansrequest.set(user.id) || {};
 
         const amount = loanaccepted.amount;
 

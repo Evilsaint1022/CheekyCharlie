@@ -38,7 +38,10 @@ module.exports = {
         const UserRequests = await db.loansrequest.keys();
         const UserAccepted = await db.loansaccepted.keys();
 
-        // console.log("[Loans] Retrieved database keys:", `Requested\n${UserRequests}\nAccepted\n${UserAccepted}`);
+        // Dev Console Log
+        // console.log("[Loans] Retrieved database keys:");
+        // console.log(`Requested: ${UserRequests}`);
+        // console.log(`Accepted: ${UserAccepted}`);
 
         const loans = [];
         const processedUsers = new Set();
@@ -51,7 +54,7 @@ module.exports = {
 
             if (!userId || processedUsers.has(userId)) continue;
 
-            const request = await db.loansrequest.get(`${userId}`);
+            const request = await db.loansrequest.get(`${userId}`) || {};
 
             if (!request) continue;
 
@@ -70,7 +73,7 @@ module.exports = {
 
             if (!userId || processedUsers.has(userId)) continue;
 
-            const accepted = await db.loansaccepted.get(`${userId}`);
+            const accepted = await db.loansaccepted.get(`${userId}`) || {};
 
             if (!accepted) continue;
 
@@ -90,7 +93,7 @@ module.exports = {
         const loansPerPage = 5;
         let currentPage = 0;
 
-        const totalPages = Math.ceil(loans.length / loansPerPage);
+        let totalPages = Math.ceil(loans.length / loansPerPage);
 
         // -----------------------------------------------------------------------------------------------------
         // Build Embed
@@ -98,34 +101,41 @@ module.exports = {
 
             const start = currentPage * loansPerPage;
             const pageLoans = loans.slice(start, start + loansPerPage);
-            const RequestedUserBlock = []
+            const RequestedUserBlock = [];
 
             for (const [userId, request, accepted] of pageLoans) {
 
-                let userblock = ``
+            if (request) {
+                let amount = request.amount;
+                let timestamp = request.timestamp;
+                let loanstatus = request.status;
+                let userblock = `\n<@${userId}>\n✦ **Status: \`${loanstatus}\`**\n✦ **Amount: ${custom || ferns}\`${amount.toLocaleString()}\` ${customname || fernsname}**\n✦ **Timestamp: ${timestamp ? `<t:${Math.floor(timestamp / 1000)}:R>` : "Unknown"}**\n`;
 
-                if (request) {
-                amount = request.amount;
-                timestamp = request.timestamp;
-                loanstatus = request.status;
-                userblock = `\n<@${userId}>\n✦ **Status: \`${loanstatus}\`**\n✦ **Amount: ${custom || ferns}\`${amount.toLocaleString()}\` ${customname || fernsname}**\n✦ **Timestamp: ${timestamp ? `<t:${Math.floor(timestamp / 1000)}:R>` : "Unknown"}**\n`;
-                }
-                
-                if (accepted) {
-                amount = accepted.amount;
-                timestamp = accepted.timestamp;
-                loanstatus = accepted.status;
-                Claimer = accepted.claimer;
-                userblock = `\n<@${userId}>\n✦ **Status: \`${loanstatus}\`**\n✦ **Amount: ${custom || ferns}\`${amount.toLocaleString()}\` ${customname || fernsname}**\n✦ **Timestamp: ${timestamp ? `<t:${Math.floor(timestamp / 1000)}:R>` : "Unknown"}**\n**Claimer: <@${Claimer}>**`;
-                };
+                RequestedUserBlock.push(userblock);
+
+            }
+            
+            if (accepted) {
+                let amount = accepted.amount;
+                let timestamp = accepted.timestamp;
+                let loanstatus = accepted.status;
+                let Claimed = accepted.claimer;
+                let userblock = `\n<@${userId}>\n✦ **Status: \`${loanstatus}\`**\n✦ **Amount: ${custom || ferns}\`${amount.toLocaleString()}\` ${customname || fernsname}**\n✦ **Timestamp: ${timestamp ? `<t:${Math.floor(timestamp / 1000)}:R>` : "Unknown"}**\n✦ **Claimer: <@${Claimed}>**`;
 
                 RequestedUserBlock.push(userblock);
             }
+        };
+
+            if (!loans || loans.length == 0) {
+                totalPages = `1`
+                userblock = `\n\n**\`There are no Loan Requests Currently\`**\n\n`
+                RequestedUserBlock.push(userblock);
+            };
 
             const embed = new EmbedBuilder()
                 .setDescription(
                     `**╭─── 🌿 \`The Current Loans\` 🌿 ───╮**\n` +
-                    `${RequestedUserBlock || `There are no Loan Requests Currently`}\n` +
+                    `${RequestedUserBlock}\n` +
                     `**╰────────[ \`Page ${currentPage + 1}/${totalPages}\` ]─────────╯**`
                 )
                 .setColor(0x207e37)
