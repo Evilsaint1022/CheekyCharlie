@@ -68,14 +68,15 @@ module.exports = {
       message.mentions.users.first() ||
       message.guild.members.cache.get(args[0])?.user;
 
-    const loanrequest = db.loansrequest.get(`${user.id}`) || {};
+    if (!user) {
+        return message.reply(`Please enter a valid user!`)
+    }
+
+    const loanrequest = db.loansrequest.get(`${user.id}`);
     const loanaccepted = db.loansaccepted.get(`${user.id}`) || {};
 
-    if (!user) {
-        await message.reply(`Please enter a valid user!`)
-    }
     if (!loanrequest) {
-        await message.reply(`That user has no loan requests`)
+        return message.reply(`That user has no loan requests`)
     }
 
     if (loanrequest) {

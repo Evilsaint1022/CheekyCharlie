@@ -80,7 +80,7 @@ module.exports = {
             // Ensure one entry per UserId
             processedUsers.add(userId);
 
-            loans.push([userId, accepted]);
+            loans.push([userId, null, accepted]);
 
         }
 
@@ -120,7 +120,7 @@ module.exports = {
                 let timestamp = accepted.timestamp;
                 let loanstatus = accepted.status;
                 let Claimed = accepted.claimer;
-                let userblock = `\n<@${userId}>\n✦ **Status: \`${loanstatus}\`**\n✦ **Amount: ${custom || ferns}\`${amount.toLocaleString()}\` ${customname || fernsname}**\n✦ **Timestamp: ${timestamp ? `<t:${Math.floor(timestamp / 1000)}:R>` : "Unknown"}**\n✦ **Claimer: <@${Claimed}>**`;
+                let userblock = `\n<@${userId}>\n✦ **Status: \`${loanstatus}\`**\n✦ **Amount: ${custom || ferns}\`${amount.toLocaleString()}\` ${customname || fernsname}**\n✦ **Timestamp: ${timestamp ? `<t:${Math.floor(timestamp / 1000)}:R>` : "Unknown"}**\n✦ **Claimer: <@${Claimed}>**\n`;
 
                 RequestedUserBlock.push(userblock);
             }
