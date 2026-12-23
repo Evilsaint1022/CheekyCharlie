@@ -35,14 +35,16 @@ module.exports = {
         // Retrieve Loan Requests
         // console.log("[Loans] Retrieving loan requests...");
 
-        const userIds = await db.loansrequest.keys();
+        const UserRequests = await db.loansrequest.keys();
+        const UserAccepted = await db.loansaccepted.keys();
 
-        // console.log("[Loans] Retrieved database keys:", userIds);
+        // console.log("[Loans] Retrieved database keys:", `Requested\n${UserRequests}\nAccepted\n${UserAccepted}`);
 
         const loans = [];
         const processedUsers = new Set();
 
-        for (const key of userIds) {
+        // Requested Key Loop
+        for (const key of UserRequests) {
 
             // Extract the Discord UserId from the database key
             const userId = String(key).match(/\d{17,20}/)?.[0];
@@ -60,8 +62,27 @@ module.exports = {
 
         }
 
+        // Accepted Key Loop
+        for (const key of UserAccepted) {
+
+            // Extract the Discord UserId from the database key
+            const userId = String(key).match(/\d{17,20}/)?.[0];
+
+            if (!userId || processedUsers.has(userId)) continue;
+
+            const accepted = await db.loansaccepted.get(`${userId}`);
+
+            if (!accepted) continue;
+
+            // Ensure one entry per UserId
+            processedUsers.add(userId);
+
+            loans.push([userId, accepted]);
+
+        }
+
         // Dev Console Logs
-        // console.log(`[Loans] Successfully loaded ${loans.length} loan requests.`);
+        // console.log(`[Loans] Successfully loaded ${loans.length} loans.`);
         // console.log("[Loans] Final loan array:", loans);
 
         // -----------------------------------------------------------------------------------------------------
@@ -79,21 +100,32 @@ module.exports = {
             const pageLoans = loans.slice(start, start + loansPerPage);
             const RequestedUserBlock = []
 
-            for (const [userId, request] of pageLoans) {
+            for (const [userId, request, accepted] of pageLoans) {
 
-                const amount = request.amount;
-                const timestamp = request.timestamp;
-                const status = request.status;
+                let userblock = ``
 
-                let ruserblock = `\n<@${userId}> \n✦ **Status: \`${status}\`**\n✦ **Amount: ${custom || ferns}\`${amount.toLocaleString()}\` ${customname || fernsname}**\n✦ **Timestamp: ${timestamp ? `<t:${Math.floor(timestamp / 1000)}:R>` : "Unknown"}**\n`;
+                if (request) {
+                amount = request.amount;
+                timestamp = request.timestamp;
+                loanstatus = request.status;
+                userblock = `\n<@${userId}>\n✦ **Status: \`${loanstatus}\`**\n✦ **Amount: ${custom || ferns}\`${amount.toLocaleString()}\` ${customname || fernsname}**\n✦ **Timestamp: ${timestamp ? `<t:${Math.floor(timestamp / 1000)}:R>` : "Unknown"}**\n`;
+                }
+                
+                if (accepted) {
+                amount = accepted.amount;
+                timestamp = accepted.timestamp;
+                loanstatus = accepted.status;
+                Claimer = accepted.claimer;
+                userblock = `\n<@${userId}>\n✦ **Status: \`${loanstatus}\`**\n✦ **Amount: ${custom || ferns}\`${amount.toLocaleString()}\` ${customname || fernsname}**\n✦ **Timestamp: ${timestamp ? `<t:${Math.floor(timestamp / 1000)}:R>` : "Unknown"}**\n**Claimer: <@${Claimer}>**`;
+                };
 
-                RequestedUserBlock.push(ruserblock);
+                RequestedUserBlock.push(userblock);
             }
 
             const embed = new EmbedBuilder()
                 .setDescription(
                     `**╭─── 🌿 \`The Current Loans\` 🌿 ───╮**\n` +
-                    `${RequestedUserBlock || `There are no Loan Requests`}\n` +
+                    `${RequestedUserBlock || `There are no Loan Requests Currently`}\n` +
                     `**╰────────[ \`Page ${currentPage + 1}/${totalPages}\` ]─────────╯**`
                 )
                 .setColor(0x207e37)
