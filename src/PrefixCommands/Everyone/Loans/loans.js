@@ -6,6 +6,7 @@ const db = require("../../../Handlers/database");
 
 module.exports = {
     name: "loans",
+    aliases: ["loan"],
     description: "Check the current loan requests",
 
     async execute(message, args) {
@@ -80,12 +81,11 @@ module.exports = {
 
             for (const [userId, request] of pageLoans) {
 
-                const amount = request.requestamount;
+                const amount = request.amount;
                 const timestamp = request.timestamp;
                 const status = request.status;
-                const type = request.type;
 
-                let ruserblock = `\n<@${userId}> \n✦ **Type: \`${type}\`**\n✦ **Status: \`${status}\`**\n✦ **Amount: ${custom || ferns}\`${amount.toLocaleString()}\` ${customname || fernsname}**\n✦ **Timestamp: ${timestamp ? `<t:${Math.floor(timestamp / 1000)}:R>` : "Unknown"}**\n`
+                let ruserblock = `\n<@${userId}> \n✦ **Status: \`${status}\`**\n✦ **Amount: ${custom || ferns}\`${amount.toLocaleString()}\` ${customname || fernsname}**\n✦ **Timestamp: ${timestamp ? `<t:${Math.floor(timestamp / 1000)}:R>` : "Unknown"}**\n`;
 
                 RequestedUserBlock.push(ruserblock);
             }

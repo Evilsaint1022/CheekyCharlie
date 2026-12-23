@@ -46,6 +46,7 @@ function parseAmount(input) {
 
 module.exports = {
     name: "loan-request",
+    aliases: ["request"],
     description: "Requesting a loan",
 
     async execute(message, args) {
@@ -76,15 +77,14 @@ module.exports = {
     };
 
     // Request Info:
-    loanrequest.requestamount = amount
+    loanrequest.amount = amount
     loanrequest.timestamp = Date.now()
-    loanrequest.type = "Requested"
-    loanrequest.status = "Pending"
+    loanrequest.status = "Requested"
     
     // Save Request
     await db.loansrequest.set(author.id, loanrequest);
 
-    await message.reply(`You have requested a loan of ${amount}!`);
+    await message.reply(`You have requested a loan of ${amount.toLocaleString()}!`);
 
     console.log(`Loan-Request Command Worked!`);
 }};
