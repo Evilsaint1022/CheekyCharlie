@@ -45,13 +45,13 @@ module.exports = {
     // Create the embed message
     const welcomeEmbed = new EmbedBuilder()
       .setDescription(
-        `**🌿 __Welcome <@${member.id}>!__ 🌿**\n` +
+        `**🌿 \`Welcome ${member.user.username}!\` 🌿**\n` +
         `_Kia ora & Welcome to the Four-Square Server_\n` +
         `### **__Check Out:__**\n` +
         `**🌿・<#1500763626422796288>**\n` +
         `**🌿・<#1500763684375629894>**\n` +
         `**🌿・<id:customize>**\n\n` +
-        `**__Invite Link__:\nhttps://www.discord.gg/invite/3gtJ33cZDH**\n\n` +
+        `**__Invite Link:__**\n**[Four-Square Invite Link](https://www.discord.gg/invite/3gtJ33cZDH)**\n\n` +
         `**🌿 Hope you enjoy your stay in the server! 🌿**\n`
       )
       .setThumbnail(member.user.displayAvatarURL({ dynamic: true }))
