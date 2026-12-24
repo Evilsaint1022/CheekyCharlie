@@ -12,10 +12,10 @@ const {
   logGithub
 } = require('./github-state');
 
-// @@@@@@@@@@@@@@@@@@@@@@@@@@@@
+// Dev Testing Channel
 // const discordChannelId = '1508843915577528441'; // This is for testing purposes.
-// @@@@@@@@@@@@@@@@@@@@@@@@@@@@
 
+// Production Channel
 const discordChannelId = '1500835312912564294'; // Production Channel for commit notifications.
 
 async function sendCommitNotification(client, commit) {
@@ -52,8 +52,6 @@ async function sendCommitNotification(client, commit) {
       logGithub('warn', `Discord channel ${discordChannelId} was not found or is not text-based.`);
       return;
     }
-
-    await new Promise(resolve => setTimeout(resolve, 5000));
 
     const imageUrl = `https://opengraph.githubassets.com/1/${owner}/${repo}/commit/${sha}?t=${Date.now()}`;
 
@@ -94,7 +92,7 @@ async function sendCommitNotification(client, commit) {
 
 
     const embed = new EmbedBuilder()
-      .setDescription(`## ***🌿 \`${repo} Updates\`*** 🌿\n### ${commitlink}\n${middle}\n${centeredmessage}\n\n${centeredauthor}\n${middle}`)
+      .setDescription(`## ***🌿 \`${repo} Updates\`*** 🌿\n### ${commitlink}\n${middle}\n${centeredmessage}\n${centeredauthor}\n${middle}`)
       .setImage(image)
       .setColor(0x207e37)
       .setTimestamp(new Date());
@@ -107,6 +105,10 @@ async function sendCommitNotification(client, commit) {
       sentShas: nextSentShas,
       lastDeliveredAt: new Date().toISOString()
     });
+
+    // 15 Second Delay before sending next message
+    await new Promise(resolve => setTimeout(resolve, 15000));
+
   } catch (err) {
   //  logGithub('error', `Failed to send commit notification for ${commit?.sha || 'unknown commit'}.`, err);
   }

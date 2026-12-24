@@ -27,7 +27,7 @@ async function runRSSNews(client) {
                 const serverId   = guild.id;
 
                 // Delay between sending YouTube posts.
-                const POST_DELAY = 10000; // 10 seconds
+                const POST_DELAY = 15000; // 15 seconds
 
                 const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));
 
