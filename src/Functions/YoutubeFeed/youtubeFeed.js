@@ -251,7 +251,7 @@ async function FetchYouTubeRSS(YouTubeHandle, ChannelId) {
 async function CheckYouTubeFeeds(client) {
 
     // Delay between sending YouTube posts.
-    const POST_DELAY = 10000; // 10 seconds
+    const POST_DELAY = 15000; // 15 seconds
 
     const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));
 
