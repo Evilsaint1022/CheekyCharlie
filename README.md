@@ -20,14 +20,14 @@ https://github.com/NZ-Linix/dotdatabase
 - **Hosted on a Rasberry Pi**  
 - **Created by Evilsaint1022 (Owner, Developer) & NZ-Linix (Owner, Developer)**  
 
-## 🤍 <ins>Support Server</ins> 🤍
+## <img src="./src/Utilities/Four-Square/Emojis/fern.png" width="16" height="16"> <ins>Support Server</ins> <img src="./src/Utilities/Four-Square/Emojis/fern.png" width="16" height="16">   
 
 If you need help with the bot or the code or want to report a bug, feel free to DM us on discord:  
 **`@evilsaint1022` & `@nz_linix`**  
 
 [https://discord.com/invite/four-square](https://discord.com/invite/3gtJ33cZDH)
 
-## 🤍 <ins>Features</ins> 🤍 
+## <img src="./src/Utilities/Four-Square/Emojis/fern.png" width="16" height="16"> <ins>Features</ins> <img src="./src/Utilities/Four-Square/Emojis/fern.png" width="16" height="16">   
 - **Custom AI-Responses**  
 - **Verification System**  
 - **Full Economy System**  
@@ -53,7 +53,7 @@ If you need help with the bot or the code or want to report a bug, feel free to 
 > **Some features may be buggy!**  
 > **Make sure to report any bugs or issues with CheekyCharlie.**  
 
-## 🤍 <ins>Getting Started</ins> 🤍
+## <img src="./src/Utilities/Four-Square/Emojis/fern.png" width="16" height="16"> <ins>Getting Started</ins> <img src="./src/Utilities/Four-Square/Emojis/fern.png" width="16" height="16">  
 Read the `Command Documentation` to learn how the commands work!
 
 **Type `/set-whitelisted-roles` to set the whitelisted role.**  
@@ -67,12 +67,12 @@ _Setting the whitelisted role gives that role access to the whitelisted commands
 > **__If you want to learn how to host the bot yourself?  
 > Please check out our [Wiki](https://github.com/Evilsaint1022/CheekyCharlie/wiki).__**   
 
-## 🤍 <ins>Commands Documentation</ins> 🤍  
+## <img src="./src/Utilities/Four-Square/Emojis/fern.png" width="16" height="16"> <ins>Commands Documentation</ins> <img src="./src/Utilities/Four-Square/Emojis/fern.png" width="16" height="16">  
 _**CheekyCharlie** — **`Application`** & **`Prefix`** Commands Documentation._  
 
 <details><summary> <ins><strong>Owner Prefix Commands</strong></ins>  
   
-</summary>
+</summary>  
 
 ‎ 
 
@@ -87,8 +87,8 @@ _**CheekyCharlie** — **`Application`** & **`Prefix`** Commands Documentation._
 </details>
 
 <details><summary> <ins><strong>Everyone Prefix Commands</strong></ins>  
-  
-</summary>
+
+</summary>  
 
 ‎ 
 
