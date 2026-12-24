@@ -72,7 +72,7 @@ _**CheekyCharlie** — **`Application`** & **`Prefix`** Commands Documentation._
 
 <details><summary> <ins><strong>Owner Prefix Commands</strong></ins>  
   
-</summary>
+</summary>  
 
 ‎ 
 
@@ -87,7 +87,10 @@ _**CheekyCharlie** — **`Application`** & **`Prefix`** Commands Documentation._
 </details>
 
 <details><summary> <ins><strong>Everyone Prefix Commands</strong></ins>  
+
 </summary>  
+
+‎ 
 
 **<ins>Economy</ins>**
 
