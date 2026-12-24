@@ -21,7 +21,7 @@ const emojis = require('../../Utilities/Stocks/stocks_ui');
 // @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
 
 // Production settings:
-const CRON_SCHEDULE = '*/15 * * * *'; // Every 15 minutes
+const CRON_SCHEDULE = '*/30 * * * *'; // Every 30 minutes
 const EVENT_CHANCE = 0.02;
 const HISTORY_MAX = 50;
 const STARTING_PRICE = 3000;
@@ -564,7 +564,7 @@ async function runStockTick(client) {
                         .setColor(embedColor)
                         .setDescription(
                             `## ***${emojis.ferncoin} \`FernCoin Stock-Market\`***\n` +
-                            `_The Stock-Market Will Update Every 15 Minutes._\n` +
+                            `_The Stock-Market Will Update Every 30 Minutes._\n` +
                             `### ${trendEmoji} ` +
                             `**${currencyIcon} ` +
                             `\`${Math.round(price).toLocaleString()}\` ` +
