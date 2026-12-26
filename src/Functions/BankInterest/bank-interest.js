@@ -82,6 +82,10 @@ async function runDailyBankInterest(client) {
     const splitter = `***─────────────────────────────────***`;
     const footer = `🌿 Bank of New Zealand 🌿`;
 
+    const date = new Date().toLocaleDateString('en-NZ', {
+    month: '2-digit',
+    });
+
     const blank = "\u2800";
 
     // Apply interest once to all users and collect results
@@ -112,9 +116,14 @@ async function runDailyBankInterest(client) {
 
     // Per-guild: send to channel if configured, otherwise just log
     for (const guild of client.guilds.cache.values()) {
+
         const settings = await db.settings.get(`${guild.id}`) || {};
+
         const custom = await db.settings.get(`${guild.id}.currencyicon`);
-        const ferns = await db.default.get("Default.ferns");
+        let ferns = await db.default.get("Default.ferns");
+
+        // Testing Use Only
+        // ferns = `🌿`
 
         const existingMessage = settings.bankinterestmessageid;
 
@@ -145,7 +154,7 @@ async function runDailyBankInterest(client) {
             const formattednewbalance = formatAmount(newBalance);
 
             const userBlock =
-                `***__${username}:__***\n_${custom || ferns}\`${formattedamount}\`${blank}**+\`${formattedinterest}\`**${blank}${custom || ferns}\`${formattednewbalance}\`_\n`;
+                `**__${username}:__**\n**${custom || ferns}\`${formattedamount}\`${blank}+${custom || ferns}\`${formattedinterest}\`${blank}${custom || ferns}\`${formattednewbalance}\`**\n`;
 
             // Bank Interest DB Save
             db.bankInterest.set(`${userId}.amount`, formattedamount);
@@ -177,15 +186,24 @@ async function runDailyBankInterest(client) {
             components = [
                 new ActionRowBuilder()
                     .addComponents(
+
                         new ButtonBuilder()
                             .setCustomId('bankinterest_previous')
                             .setLabel('Previous')
-                            .setStyle(ButtonStyle.Secondary),
+                            .setStyle(ButtonStyle.Secondary)
+                            .setStyle(ButtonStyle.Success),
+
+                        new ButtonBuilder()
+                            .setCustomId(`bankinterest_main`)
+                            .setLabel(`Main`)
+                            .setStyle(ButtonStyle.Secondary)
+                            .setStyle(ButtonStyle.Success),
 
                         new ButtonBuilder()
                             .setCustomId('bankinterest_next')
                             .setLabel('Next')
                             .setStyle(ButtonStyle.Secondary)
+                            .setStyle(ButtonStyle.Success)
                     )
             ];
         }
