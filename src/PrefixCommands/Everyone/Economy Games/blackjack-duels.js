@@ -1,6 +1,11 @@
 const { ActionRowBuilder, ButtonBuilder, ButtonStyle } = require('discord.js');
 const db = require('../../../Handlers/database');
 
+const { HalloweenkeepOriginalColor } = require('../../../Utilities/Themes/Halloween/halloween');
+const { ChristmaskeepOriginalColor } = require(`../../../Utilities/Themes/Christmas/christmas`);
+
+const KeepOrignalColor = HalloweenkeepOriginalColor || ChristmaskeepOriginalColor;
+
 const COOLDOWN_TIME = 60 * 1000; // 1 minute
 
 module.exports = {

@@ -1,5 +1,10 @@
-const { ActionRowBuilder, ButtonBuilder, ButtonStyle } = require('discord.js');
+const { EmbedBuilder, ActionRowBuilder, ButtonBuilder, ButtonStyle } = require('discord.js');
 const db = require('../../../Handlers/database');
+
+const { HalloweenkeepOriginalColor } = require('../../../Utilities/Themes/Halloween/halloween');
+const { ChristmaskeepOriginalColor } = require(`../../../Utilities/Themes/Christmas/christmas`);
+
+const KeepOrignalColor = HalloweenkeepOriginalColor || ChristmaskeepOriginalColor;
 
 const COOLDOWN_TIME = 60 * 1000; // 1 minute
 
@@ -134,17 +139,18 @@ module.exports = {
       new ButtonBuilder().setCustomId('stand').setLabel('Stand').setStyle(ButtonStyle.Secondary)
     );
 
-    const gameEmbed = {
-      color: 0xFFFFFF,
-      title: '***♦️ \`BlackJack-SinglePlayer\` ♦️***',
-      description: `***Placed Bet: ${custom || ferns}${bet.toLocaleString()} ${customname || fernsname}!***\n\n**\`Your move: Hit or Stand?\`**`,
-      thumbnail: { url: author.displayAvatarURL() },
-      fields: [
+    const gameEmbed = KeepOrignalColor(
+      new EmbedBuilder()
+      .setTitle('***♦️ \`BlackJack-SinglePlayer\` ♦️***')
+      .setDescription(`***Placed Bet: ${custom || ferns}${bet.toLocaleString()} ${customname || fernsname}!***\n\n**\`Your move: Hit or Stand?\`**`)
+      .setThumbnail(author.displayAvatarURL())
+      .setColor(0x207e37)
+      .addFields(
         { name: 'Your Cards', value: playerCards.join(', '), inline: true },
         { name: 'Your Total', value: playerTotal.toString(), inline: true },
         { name: `Dealer's Cards`, value: `${dealerCards[0]}, ?`, inline: false }
-      ]
-    };
+      )
+    );
 
     const gameMsg = await channel.send({ embeds: [gameEmbed], components: [buttons] });
 
@@ -174,17 +180,19 @@ module.exports = {
         return;
       }
 
-      const updatedEmbed = {
-        color: 0xFFFFFF,
-        title: '***♣️ \`BlackJack-SinglePlayer\` ♣️***',
-        description: `***Placed Bet: ${custom || ferns}${bet.toLocaleString()} ${customname || fernsname}!***\n\n**\`Your move: Hit or Stand?\`**`,
-        thumbnail: { url: author.displayAvatarURL() },
-        fields: [
+      const updatedEmbed = KeepOrignalColor(
+        new EmbedBuilder()
+        .setTitle('***♣️ \`BlackJack-SinglePlayer\` ♣️***')
+        .setDescription(`***Placed Bet: ${custom || ferns}${bet.toLocaleString()} ${customname || fernsname}!***\n\n**\`Your move: Hit or Stand?\`**`)
+        .setThumbnail(author.displayAvatarURL())
+        .setColor(0x207e37)
+        .addFields(
           { name: 'Your Cards', value: playerCards.join(', '), inline: true },
           { name: 'Your Total', value: playerTotal.toString(), inline: true },
           { name: `Dealer's Cards`, value: `${dealerCards[0]}, ?`, inline: false }
-        ]
-      };
+        
+        )
+      );
 
       await gameMsg.edit({ embeds: [updatedEmbed], components: [buttons] });
     });
@@ -227,19 +235,20 @@ module.exports = {
       walletObj.balance = balance;
       await db.wallet.set(newKey, walletObj);
 
-      const resultEmbed = {
-        color: finalResult === 'win' ? 0x00FF00 : finalResult === 'lose' ? 0xFF0000 : 0xFFFF00,
-        title: '***♠️ \`BlackJack Result\` ♠️***',
-        description: `**You ${finalResult.toUpperCase()} ${custom || ferns}\`${bet.toLocaleString()}\` ${customname || fernsname}!**`,
-        thumbnail: { url: author.displayAvatarURL() },
-        fields: [
+      const resultEmbed = KeepOrignalColor(
+        new EmbedBuilder()
+        .setColor(finalResult === 'win' ? 0x00FF00 : finalResult === 'lose' ? 0xFF0000 : 0xFFFF00)
+        .setTitle('***♠️ \`BlackJack Result\` ♠️***')
+        .setDescription(`**You ${finalResult.toUpperCase()} ${custom || ferns}\`${bet.toLocaleString()}\` ${customname || fernsname}!**`)
+        .setThumbnail(author.displayAvatarURL())
+        .addFields(
           { name: 'Your Cards', value: playerCards.join(', '), inline: true },
           { name: 'Your Total', value: playerTotal.toString(), inline: true },
           { name: `Dealer's Cards`, value: dealerCards.join(', '), inline: false },
           { name: `Dealer's Total`, value: dealerTotal.toString(), inline: true },
           { name: '💰 __New Balance__', value: `${custom || ferns}・\`${balance.toLocaleString()}\``, inline: false }
-        ]
-      };
+        )
+      );
 
       if (gameMsg.editable) {
         await gameMsg.edit({ embeds: [resultEmbed], components: [] });
