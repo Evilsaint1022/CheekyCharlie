@@ -17,7 +17,6 @@ const PrefixCommands = require('../src/Handlers/prefixcommandsHandler');
 // Load Console Colors --------------------------------------------------------------------------------------------------------------
 const colors = require('colors'); // For console colors
 // loads colors globally for console use.
-// ----------------------------------------------------------------------------------------------------------------------------------
 
 // ----------------------------------------------------------------------------------------------------------------------------------
 // TOKEN HERE!
@@ -26,12 +25,13 @@ if (!TOKEN) {
   console.log(`YOU NEED TO SET YOUR DISCORD TOKEN!`.bold.red);
   return;
 }
-// ----------------------------------------------------------------------------------------------------------------------------------
 
 // Themes -------------------------------------------------------------------------------------------------------------------------
 const halloween = require('./Utilities/Themes/Halloween/halloween');
 const christmas = require('./Utilities/Themes/Christmas/christmas');
-// ----------------------------------------------------------------------------------------------------------------------------------
+
+// Console Logs --------------------------------------------------------------------------------------------------------------------
+const ConsoleLogger = require(`./Utilities/ConsoleLogs/consoleLogger`);
 
 // Database -------------------------------------------------------------------------------------------------------------------------
 const db = require('../src/Handlers/database');
@@ -41,6 +41,7 @@ const { sendEarlyStatusMessage, sendStatusMessage, shutdownBot } = require('./Ut
 const showGuilds = require('./ShowGuilds/showguilds');
 
 const { Client, Collection, Partials, GatewayIntentBits, ActivityType, } = require('discord.js');
+const consoleLogger = require('./Utilities/ConsoleLogs/consoleLogger');
 const { user, Message, GuildMember, ThreadMember, Channel, Reaction, User, GuildScheduledEvent, SoundboardSound } = Partials;
 
 // ----------------------------------------------------------------------------------------------------------------------------------
@@ -99,6 +100,9 @@ client.once("clientReady", async () => {
 const date = new Date().toLocaleDateString('en-NZ', {
     month: '2-digit',
 });
+
+// Enable Console Logs
+ConsoleLogger.install(client);
 
 // Status Fetch
 const normalstatus = db.status.get("NormalStatus") || [];
