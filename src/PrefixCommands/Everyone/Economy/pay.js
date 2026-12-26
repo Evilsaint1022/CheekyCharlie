@@ -68,16 +68,155 @@ module.exports = {
     }
 
     const custom = await db.settings.get(`${message.guild.id}.currencyicon`)
-    const ferns = await db.default.get("Default.ferns");
+    let ferns = await db.default.get("Default.ferns");
 
     // For Testing Use Only
-    // const ferns = `🌿`
+    // ferns = `🌿`
 
     const customname = await db.settings.get(`${message.guild.id}.currencyname`)
     const fernsname = await db.default.get("Default.name");
 
     const sender = message.author;
     const middle = `· · - ┈┈━━━━━━ ˚ . 🌿 . ˚ ━━━━━━┈┈ - · ·`;
+
+    let spacing = ``
+
+    // ------------------------------------------------------
+    // LOAN REPAYMENT
+    // Usage: ?pay loan <amount>
+    // ------------------------------------------------------
+
+    if (args[0]?.toLowerCase() === "loan") {
+
+        const amount = parseAmount(args[1]);
+
+        if (!amount || amount <= 0 || !Number.isFinite(amount)) {
+            return message.reply(
+                "❌ Please provide a valid repayment amount.\nUsage: `?pay loan <amount>`"
+            );
+        }
+
+        try {
+
+            // Load accepted loan
+            const loanData = await db.loansaccepted.get(sender.id) || {};
+
+            const loanBalance = loanData.amount;
+            const Claimer = loanData.claimer;
+
+            if (!loanData) {
+                return message.reply("❌ You don't have an accepted loan to repay!");
+            }
+
+            if (!Number.isFinite(loanBalance) || loanBalance <= 0) {
+                return message.reply("❌ You don't have an outstanding loan balance.");
+            }
+
+            if (amount > loanBalance) {
+                return message.reply(
+                    `❌ You cannot repay more than your outstanding loan of ${custom || ferns} **${loanBalance.toLocaleString()}**.`
+                );
+            }
+
+            // Loading Senders wallet
+            const walletData = (await db.wallet.get(sender.id)) ?? { balance: 0 };
+            const walletBalance = walletData.balance || 0;
+
+            // Loading Claimers Wallet
+            const ClaimerData = (await db.wallet.get(Claimer)) ?? { balance: 0 };
+            const ClaimerBalance = ClaimerData.balance || 0;
+
+            if (walletBalance < amount) {
+                return message.reply(
+                    `❌ You don't have enough ${customname || fernsname} to repay ${custom || ferns} **${amount.toLocaleString()}**.`
+                );
+            }
+
+            // Calculate remaining loan
+            const remainingLoan = loanBalance - amount;
+
+            // Deduct from Senders wallet balance.
+            db.wallet.set(sender.id, {
+                balance: walletBalance - amount
+            });
+
+            // Add to Claimers wallet balance.
+            db.wallet.set(Claimer, {
+               balance: ClaimerBalance + amount
+            });
+
+            // Update Senders accepted loan Entry
+            db.loansaccepted.set(sender.id, {
+                ...loanData,
+                amount: remainingLoan
+            });
+
+        // Spacing Formatting for the embed message! -------------
+        let spacing = ``;
+
+        const formattedAmount = formatAmount(amount);
+        const formattedRemainingAmount = formatAmount(remainingLoan);
+
+        // Debug Console Log
+        // console.log(formattedAmount.length);
+
+        if (formattedAmount.length === 6) {
+            spacing = "  "
+        } else if (formattedAmount.length === 5) {
+            spacing = "   "
+        } else if (formattedAmount.length === 4) {
+            spacing = "    "
+        } else if (formattedAmount.length === 3) {
+            spacing = "     " 
+        } else if (formattedAmount.length === 2) {
+            spacing = "       "
+        } else if (formattedAmount.length === 1) {
+            spacing = "      "
+        } else if (formattedAmount.length === 0) {
+            spacing = "       "
+        };
+
+            const loanEmbed = new EmbedBuilder()
+                .setTitle("***🌿 `Loan Repayment Successful!` 🌿***")
+                .setColor(0x207e37)
+                .setDescription(
+                    `${middle}\n` +
+                    `ㅤ💰 **Repayment:**   💳 **Remaining Loan:**\n` +
+                    `ㅤ${custom || ferns}・\`${formattedAmount}\`${spacing}${custom || ferns}・\`${formattedRemainingAmount}\`\n` +
+                    `${middle}\n`
+                )
+                .setFooter({
+                    text: `🌿 ${sender.username} | Loan Repayment 🌿`
+                })
+                .setThumbnail(sender.displayAvatarURL({ dynamic: true }));
+
+            await message.reply({ embeds: [loanEmbed] });
+
+            console.log(
+                `[🌿] [LOAN REPAYMENT] [${new Date().toLocaleDateString('en-GB')}] ` +
+                `[${new Date().toLocaleTimeString("en-NZ", { timeZone: "Pacific/Auckland" })}] ` +
+                `${message.guild.name} ${message.guild.id} ${sender.username} repaid ` +
+                `${amount.toLocaleString()} ${customname || fernsname}. Remaining: ${remainingLoan.toLocaleString()}`
+            );
+
+            if (remainingLoan == 0) {
+              delete db.loansaccepted.set(sender.id);
+            };
+
+        } catch (error) {
+            console.error(error);
+            return message.reply(
+                "❌ An error occurred while processing your loan repayment."
+            );
+        }
+
+        return;
+    }
+
+    // ------------------------------------------------------
+    // NORMAL USER PAYMENT
+    // Usage: ?pay @user <amount>
+    // ------------------------------------------------------
 
     // IMPORTANT: use filteredArgs from here onward
     const user =
