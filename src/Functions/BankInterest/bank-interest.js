@@ -2,12 +2,10 @@ const cron = require('node-cron');
 const db = require("./../../Handlers/database");
 const { EmbedBuilder, ActionRowBuilder, ButtonBuilder, ButtonStyle } = require('discord.js');
 
-// @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
 // Testing Timer ( Keeping in for future use )
 // const time = "*/60 * * * * *"; // Every 60 seconds
-// @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
 
-// Production Timer:
+// Actual Production Timer:
 // Daily Bank Interest Pacific/Auckland Correct Timer --> (DO NOT REMOVE!)
 const time = '0 12 * * *'; // every day at 12:00 PM
 
@@ -190,19 +188,11 @@ async function runDailyBankInterest(client) {
                         new ButtonBuilder()
                             .setCustomId('bankinterest_previous')
                             .setLabel('Previous')
-                            .setStyle(ButtonStyle.Secondary)
-                            .setStyle(ButtonStyle.Success),
-
-                        new ButtonBuilder()
-                            .setCustomId(`bankinterest_main`)
-                            .setLabel(`Main`)
-                            .setStyle(ButtonStyle.Secondary)
                             .setStyle(ButtonStyle.Success),
 
                         new ButtonBuilder()
                             .setCustomId('bankinterest_next')
                             .setLabel('Next')
-                            .setStyle(ButtonStyle.Secondary)
                             .setStyle(ButtonStyle.Success)
                     )
             ];

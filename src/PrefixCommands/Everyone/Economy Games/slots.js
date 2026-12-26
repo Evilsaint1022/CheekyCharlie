@@ -140,6 +140,7 @@ module.exports = {
       .setDescription(`***Placed Bet: ${custom || ferns}\`${bet.toLocaleString()}\` ${customname || fernsname}!***\n\n***\`Slots Spinning...\`***`)
       .addFields({ name: 'Slots', value: '⬛ | ⬛ | ⬛' })
     );
+    
     const slotMessage = await message.reply({ embeds: [baseEmbed] });
 
     // 🔄 Spin animation (SAFE)
@@ -205,7 +206,7 @@ module.exports = {
         { name: 'Final Slot Results', value: final.join(' | ') },
         { name: '💰 __New Balance__', value: `***${custom || ferns}・\`${formattedbalance}\`***` }
       )
-    )
+    );
 
     await slotMessage.edit({ embeds: [resultEmbed] });
   }
