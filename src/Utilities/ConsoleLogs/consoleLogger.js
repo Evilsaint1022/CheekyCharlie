@@ -39,8 +39,8 @@ async function processQueue() {
             originalConsole.error("[ConsoleLogger] Failed to send log:", error);
         }
 
-        // Wait 5 seconds before sending the next message
-        await new Promise(resolve => setTimeout(resolve, 5000));
+        // Wait 10 seconds before sending the next message
+        await new Promise(resolve => setTimeout(resolve, 10000));
     }
 
     processingQueue = false;
