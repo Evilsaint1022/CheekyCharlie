@@ -34,7 +34,7 @@ async function processQueue() {
         const { channel, message } = logQueue.shift();
 
         try {
-            await channel.send({ content: message });
+            await channel.send({ content: `\`\`\`${message}\`\`\`` });
         } catch (error) {
             originalConsole.error("[ConsoleLogger] Failed to send log:", error);
         }
